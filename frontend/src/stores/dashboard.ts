@@ -1,11 +1,18 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import { useToast } from 'vue-toastification';
+import api from '../services/api';
+import { mensagemErro } from '../services/requisicao';
 import type {
+  IFiltrosFila,
+  IFiltrosKpi,
   IKpiDashboard,
+  IKpiDashboardView,
   PeriodoDashboard,
   RegiaoGeografica,
 } from '../types/exames';
-import { useExamesStore } from './exames';
+import { consultarFila, useExamesStore } from './exames';
+import { useImportacoesStore } from './importacoes';
 
 const MS_DIA = 24 * 60 * 60 * 1000;
 
@@ -18,59 +25,68 @@ const LABELS_REGIAO: Record<RegiaoGeografica, string> = {
 
 const ORDEM_REGIOES: RegiaoGeografica[] = ['CAPITAL', 'RMR', 'INTERIOR', 'NAO_INFORMADO'];
 
-export const useDashboardStore = defineStore('dashboard', () => {
-  const examesStore = useExamesStore();
+function dataUtc(valor: string): number {
+  return Date.parse(/(Z|[+-]\d{2}:?\d{2})$/i.test(valor) ? valor : `${valor}Z`);
+}
 
+const RECORTES_FILA: IFiltrosFila[] = [
+  {},
+  { status_operacional: 'CONFIRMADO_AGENDADO_AGHU' },
+  { status_operacional: 'SEM_RESPOSTA_24H' },
+  { status_operacional: 'CANCELADO' },
+  { status_higienizacao: 'DUPLICADA' },
+  { status_higienizacao: 'DIVERGENCIA_EXAME' },
+  { status_higienizacao: 'NAO_ENCONTRADA' },
+];
+
+export const useDashboardStore = defineStore('dashboard', () => {
   const periodoDias = ref<PeriodoDashboard>('TODOS');
   const unidadeFiltro = ref<string>('');
   const atualizando = ref<boolean>(false);
-  const ultimaAtualizacao = ref<string>(new Date().toISOString());
+  const ultimaAtualizacao = ref<string>('');
 
-  const kpis = computed<IKpiDashboard>(() => {
+  const examesStore = useExamesStore();
+  const importacoesStore = useImportacoesStore();
+  const toast = useToast();
+  const kpisApi = ref<IKpiDashboard | null>(null);
+  const periodoCarregado = ref<PeriodoDashboard>('TODOS');
+  let consultaAtual = 0;
+
+  const itensRecorte = computed(() => {
+    const limiteMs = periodoDias.value === 'TODOS' ? null : Date.now() - periodoDias.value * MS_DIA;
+    return examesStore.itensEnriquecidos.filter((item) =>
+      (!unidadeFiltro.value || item.unidadeSolicitante === unidadeFiltro.value) &&
+      (limiteMs === null || (item.dataSolicitacao !== null && dataUtc(item.dataSolicitacao) >= limiteMs)),
+    );
+  });
+
+  const kpis = computed<IKpiDashboardView>(() => {
     const agoraMs = Date.now();
-    const limiteMs =
-      periodoDias.value === 'TODOS' ? null : agoraMs - periodoDias.value * MS_DIA;
-    const unidadeAlvo = unidadeFiltro.value.trim().toUpperCase();
-
-    const itensRecorte = examesStore.itensEnriquecidos.filter((item) => {
-      if (unidadeAlvo) {
-        const un = (item.unidadeSolicitante ?? '').toUpperCase();
-        if (!un.includes(unidadeAlvo)) {
-          return false;
-        }
-      }
-      if (limiteMs !== null && item.dataSolicitacao) {
-        const ts = new Date(item.dataSolicitacao).getTime();
-        if (!Number.isNaN(ts) && ts < limiteMs) {
-          return false;
-        }
-      }
-      return true;
-    });
-
-    const ativosNaFila = itensRecorte.filter(
+    const itensValidos = itensRecorte.value.filter((item) => item.statusHigienizacao === 'VALIDA');
+    const ativosNaFila = itensValidos.filter(
       (item) =>
         item.statusOperacional === 'NA_FILA' ||
         item.statusOperacional === 'AGUARDANDO_CONFIRMACAO_24H',
     );
 
-    const totalNaFila = itensRecorte.filter(
+    const totalNaFila = itensValidos.filter(
       (item) => item.statusOperacional === 'NA_FILA',
     ).length;
 
-    const aguardando24h = itensRecorte.filter(
+    const aguardando24h = itensValidos.filter(
       (item) => item.statusOperacional === 'AGUARDANDO_CONFIRMACAO_24H',
     ).length;
 
-    const prazo24hVencidos = itensRecorte.filter((item) =>
-      item.alertas.some((alerta) => alerta.tipo === 'PRAZO_24H_VENCIDO'),
+    const prazo24hVencidos = ativosNaFila.filter((item) =>
+      item.statusOperacional === 'AGUARDANDO_CONFIRMACAO_24H' &&
+      item.prazoConfirmacaoEm !== null && dataUtc(item.prazoConfirmacaoEm) <= agoraMs,
     ).length;
 
-    const confirmadosAgendados = itensRecorte.filter(
+    const confirmadosAgendados = itensValidos.filter(
       (item) => item.statusOperacional === 'CONFIRMADO_AGENDADO_AGHU',
     ).length;
 
-    const semResposta24h = itensRecorte.filter(
+    const semResposta24h = itensValidos.filter(
       (item) => item.statusOperacional === 'SEM_RESPOSTA_24H',
     ).length;
 
@@ -80,29 +96,9 @@ export const useDashboardStore = defineStore('dashboard', () => {
         ? Math.round((confirmadosAgendados / totalDecididos24h) * 100)
         : 0;
 
-    // Contadores de higienização combinando histórico de importações (quando no período) e estado atual
-    const importacoesRecorte = examesStore.historicoImportacoes.filter((imp) => {
-      if (limiteMs === null) {
-        return true;
-      }
-      const ts = new Date(imp.importadoEm).getTime();
-      return Number.isNaN(ts) || ts >= limiteMs;
-    });
-
-    const dupHistorico = importacoesRecorte.reduce((acc, imp) => acc + imp.totalDuplicadas, 0);
-    const divHistorico = importacoesRecorte.reduce((acc, imp) => acc + imp.totalDivergencias, 0);
-    const naoEncHistorico = importacoesRecorte.reduce(
-      (acc, imp) => acc + imp.totalNaoEncontradas,
-      0,
-    );
-
-    const dupFila = itensRecorte.filter((i) => i.statusHigienizacao === 'DUPLICADA').length;
-    const divFila = itensRecorte.filter((i) => i.statusHigienizacao === 'DIVERGENCIA_EXAME').length;
-    const naoEncFila = itensRecorte.filter((i) => i.statusHigienizacao === 'NAO_ENCONTRADA').length;
-
-    const duplicidadesBarradas = unidadeAlvo ? dupFila : Math.max(dupHistorico, dupFila);
-    const divergenciasDetectadas = unidadeAlvo ? divFila : Math.max(divHistorico, divFila);
-    const naoEncontradasAghu = unidadeAlvo ? naoEncFila : Math.max(naoEncHistorico, naoEncFila);
+    const duplicidadesBarradas = itensRecorte.value.filter((i) => i.statusHigienizacao === 'DUPLICADA').length;
+    const divergenciasDetectadas = itensRecorte.value.filter((i) => i.statusHigienizacao === 'DIVERGENCIA_EXAME').length;
+    const naoEncontradasAghu = itensRecorte.value.filter((i) => i.statusHigienizacao === 'NAO_ENCONTRADA').length;
 
     // Tempo médio de espera (dias) dos itens ativos na fila
     const esperasDias = ativosNaFila
@@ -110,7 +106,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         if (!item.dataSolicitacao) {
           return null;
         }
-        const ts = new Date(item.dataSolicitacao).getTime();
+        const ts = dataUtc(item.dataSolicitacao);
         if (Number.isNaN(ts)) {
           return null;
         }
@@ -171,43 +167,75 @@ export const useDashboardStore = defineStore('dashboard', () => {
       };
     });
 
+    const agregado = !unidadeFiltro.value && periodoCarregado.value === periodoDias.value
+      ? kpisApi.value
+      : null;
+    const examesPorCodigo = new Map(filaPorExame.map((item) => [item.codigoExame, item.exame]));
+    const regioesApi = new Map(agregado?.filaPorRegiao.map(({ regiao, quantidade }) => [regiao, quantidade]));
+
     return {
-      totalNaFila,
-      aguardando24h,
-      prazo24hVencidos,
-      confirmadosAgendados,
+      totalNaFila: agregado?.totalNaFila ?? totalNaFila,
+      aguardando24h: agregado?.aguardando24h ?? aguardando24h,
+      prazo24hVencidos: agregado?.prazo24hVencidos ?? prazo24hVencidos,
+      confirmadosAgendados: agregado?.confirmadosAgendados ?? confirmadosAgendados,
       semResposta24h,
       taxaConfirmacao24h,
-      duplicidadesBarradas,
-      divergenciasDetectadas,
+      duplicidadesBarradas: agregado?.duplicidadesBarradas ?? duplicidadesBarradas,
+      divergenciasDetectadas: agregado?.divergenciasDetectadas ?? divergenciasDetectadas,
       naoEncontradasAghu,
-      tempoMedioEsperaDias,
+      tempoMedioEsperaDias: agregado?.tempoMedioEsperaDias ?? tempoMedioEsperaDias,
       totalTfdFila,
-      filaPorExame,
+      filaPorExame: agregado?.filaPorExame.map(({ exame, quantidade }) => ({
+        codigoExame: exame,
+        exame: examesPorCodigo.get(exame) ?? exame,
+        quantidade,
+      })) ?? filaPorExame,
       filaPorUnidade,
-      filaPorRegiao,
+      filaPorRegiao: agregado ? ORDEM_REGIOES.map((regiao) => {
+        const quantidade = regioesApi.get(regiao) ?? 0;
+        return {
+          regiao,
+          label: LABELS_REGIAO[regiao],
+          quantidade,
+          percentual: agregado.totalNaFila ? Math.round(quantidade / agregado.totalNaFila * 100) : 0,
+        };
+      }) : filaPorRegiao,
     };
   });
 
-  function definirPeriodo(dias: PeriodoDashboard): void {
+  async function definirPeriodo(dias: PeriodoDashboard): Promise<void> {
     periodoDias.value = dias;
-    ultimaAtualizacao.value = new Date().toISOString();
+    await atualizarIndicadores();
   }
 
   function definirUnidade(unidade: string): void {
     unidadeFiltro.value = unidade;
-    ultimaAtualizacao.value = new Date().toISOString();
   }
 
   async function atualizarIndicadores(): Promise<void> {
+    const consulta = ++consultaAtual;
+    const periodo = periodoDias.value;
+    const params: IFiltrosKpi | undefined = periodo === 'TODOS'
+      ? undefined
+      : { data_inicio: new Date(Date.now() - periodo * MS_DIA).toISOString() };
     atualizando.value = true;
     try {
-      await new Promise<void>((resolve) => {
-        setTimeout(resolve, 180);
-      });
+      const [agregado, recortes] = await Promise.all([
+        api.get<IKpiDashboard>('/api/dashboard/kpis', { params }),
+        Promise.all(RECORTES_FILA.map((filtros) => consultarFila(filtros))),
+        importacoesStore.carregarHistorico(),
+      ]);
+      if (consulta !== consultaAtual) return;
+      kpisApi.value = agregado.data;
+      examesStore.itensEnriquecidos = recortes.flatMap(({ data }) => data);
+      periodoCarregado.value = periodo;
       ultimaAtualizacao.value = new Date().toISOString();
+    } catch (e) {
+      if (consulta === consultaAtual) {
+        toast.error(mensagemErro(e, 'Não foi possível atualizar os indicadores.'));
+      }
     } finally {
-      atualizando.value = false;
+      if (consulta === consultaAtual) atualizando.value = false;
     }
   }
 

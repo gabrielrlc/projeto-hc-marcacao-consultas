@@ -1,11 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import api from '../services/api';
-import {
-  MOCK_INCOMPATIBILIDADES,
-  MOCK_REGRAS_EXAMES,
-  MOCK_REGRAS_PRIORIDADE,
-} from '../mocks/examesMock';
 import type {
   IIncompatibilidadeExame,
   IRegraExame,
@@ -16,16 +11,10 @@ import type {
  * Store das Regras Configuráveis (TASK-015).
  *
  * Consome a API `/api/regras` (TASK-006): Pesos de Prioridade, Regras por Exame
- * e Matriz de Incompatibilidades. Até a primeira carga do backend, mantém os
- * dados de exemplo para que as telas ainda mockadas (fila/dashboard) continuem
- * calculando scores; `carregarRegras()` substitui tudo pelos dados reais.
+ * e Matriz de Incompatibilidades.
  */
 
 const URL_BASE = '/api/regras';
-
-function clonarLista<T>(lista: T[]): T[] {
-  return lista.map((item) => ({ ...item }));
-}
 
 function normalizarCodigo(codigo: string): string {
   return codigo.trim().toUpperCase();
@@ -101,37 +90,37 @@ function corpoIncompatibilidade(item: Omit<IIncompatibilidadeExame, 'id'>) {
   };
 }
 
-function prioridadeDaApi(dado: IRegraPrioridade): IRegraPrioridade {
-  return { ...dado, valorMatch: dado.valorMatch ?? '', deletedAt: null };
+type IRegraPrioridadeApi = Omit<IRegraPrioridade, 'valorMatch'> & { valorMatch: string | null };
+
+function prioridadeDaApi(dado: IRegraPrioridadeApi): IRegraPrioridade {
+  return { ...dado, valorMatch: dado.valorMatch ?? '' };
 }
 
 export const useRegrasStore = defineStore('regras', () => {
-  const prioridades = ref<IRegraPrioridade[]>(clonarLista(MOCK_REGRAS_PRIORIDADE));
-  const exames = ref<IRegraExame[]>(clonarLista(MOCK_REGRAS_EXAMES));
-  const incompatibilidades = ref<IIncompatibilidadeExame[]>(
-    clonarLista(MOCK_INCOMPATIBILIDADES),
-  );
+  const prioridades = ref<IRegraPrioridade[]>([]);
+  const exames = ref<IRegraExame[]>([]);
+  const incompatibilidades = ref<IIncompatibilidadeExame[]>([]);
   const carregando = ref(false);
   const carregadoDoServidor = ref(false);
   const erroCarga = ref<string | null>(null);
 
   const prioridadesAtivas = computed<IRegraPrioridade[]>(() =>
     prioridades.value
-      .filter((regra) => !regra.deletedAt)
+
       .slice()
       .sort((a, b) => b.peso - a.peso || a.codigo.localeCompare(b.codigo)),
   );
 
   const examesAtivos = computed<IRegraExame[]>(() =>
     exames.value
-      .filter((regra) => !regra.deletedAt)
+
       .slice()
       .sort((a, b) => a.codigoExame.localeCompare(b.codigoExame)),
   );
 
   const incompatibilidadesAtivas = computed<IIncompatibilidadeExame[]>(() =>
     incompatibilidades.value
-      .filter((item) => !item.deletedAt)
+
       .slice()
       .sort(
         (a, b) =>
@@ -154,13 +143,13 @@ export const useRegrasStore = defineStore('regras', () => {
     await comCarregamento(async () => {
       try {
         const [resPrioridades, resExames, resIncompatibilidades] = await Promise.all([
-          api.get<IRegraPrioridade[]>(`${URL_BASE}/prioridades`),
+          api.get<IRegraPrioridadeApi[]>(`${URL_BASE}/prioridades`),
           api.get<IRegraExame[]>(`${URL_BASE}/exames`),
           api.get<IIncompatibilidadeExame[]>(`${URL_BASE}/incompatibilidades`),
         ]);
         prioridades.value = resPrioridades.data.map(prioridadeDaApi);
-        exames.value = resExames.data.map((r) => ({ ...r, deletedAt: null }));
-        incompatibilidades.value = resIncompatibilidades.data.map((i) => ({ ...i, deletedAt: null }));
+        exames.value = resExames.data;
+        incompatibilidades.value = resIncompatibilidades.data;
         carregadoDoServidor.value = true;
         erroCarga.value = null;
       } catch (err) {
@@ -188,8 +177,8 @@ export const useRegrasStore = defineStore('regras', () => {
         const corpo = corpoPrioridade(payload);
         const { data } =
           payload.id !== undefined
-            ? await api.put<IRegraPrioridade>(`${URL_BASE}/prioridades/${payload.id}`, corpo)
-            : await api.post<IRegraPrioridade>(`${URL_BASE}/prioridades`, {
+            ? await api.put<IRegraPrioridadeApi>(`${URL_BASE}/prioridades/${payload.id}`, corpo)
+            : await api.post<IRegraPrioridadeApi>(`${URL_BASE}/prioridades`, {
                 ...corpo,
                 codigo: normalizarCodigo(payload.codigo),
               });
@@ -203,7 +192,7 @@ export const useRegrasStore = defineStore('regras', () => {
   }
 
   async function alternarAtivoPrioridade(id: number): Promise<void> {
-    const alvo = prioridades.value.find((r) => r.id === id && !r.deletedAt);
+    const alvo = prioridades.value.find((r) => r.id === id);
     if (!alvo) {
       return;
     }
@@ -235,7 +224,7 @@ export const useRegrasStore = defineStore('regras', () => {
                 ...corpo,
                 codigoExame: normalizarCodigo(payload.codigoExame),
               });
-        const salva = { ...data, deletedAt: null };
+        const salva = data;
         substituirNaLista(exames.value, salva);
         return { ...salva };
       } catch (err) {
@@ -245,7 +234,7 @@ export const useRegrasStore = defineStore('regras', () => {
   }
 
   async function alternarAtivoRegraExame(id: number): Promise<void> {
-    const alvo = exames.value.find((r) => r.id === id && !r.deletedAt);
+    const alvo = exames.value.find((r) => r.id === id);
     if (!alvo) {
       return;
     }
@@ -286,7 +275,7 @@ export const useRegrasStore = defineStore('regras', () => {
                 corpo,
               )
             : await api.post<IIncompatibilidadeExame>(`${URL_BASE}/incompatibilidades`, corpo);
-        const salva = { ...data, deletedAt: null };
+        const salva = data;
         substituirNaLista(incompatibilidades.value, salva);
         return { ...salva };
       } catch (err) {
@@ -296,7 +285,7 @@ export const useRegrasStore = defineStore('regras', () => {
   }
 
   async function alternarAtivoIncompatibilidade(id: number): Promise<void> {
-    const alvo = incompatibilidades.value.find((item) => item.id === id && !item.deletedAt);
+    const alvo = incompatibilidades.value.find((item) => item.id === id);
     if (!alvo) {
       return;
     }
