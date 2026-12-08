@@ -209,6 +209,7 @@ import {
 import ProfileDropdown from '../components/ProfileDropdown.vue';
 import Button from '../components/Button.vue';
 import { useAuthStore } from '../stores/auth';
+import { useDashboardStore } from '../stores/dashboard';
 import { useExamesStore } from '../stores/exames';
 import { APP_VERSION, APP_NAME, SYSTEM_TITLE } from '../config/version';
 
@@ -219,11 +220,24 @@ const route = useRoute();
 const authStore = useAuthStore();
 const examesStore = useExamesStore();
 
-const vencidos24h = computed(() => examesStore.resumoOperacional.vencidos24h);
+const vencidos24h = computed(() => examesStore.vencidos24h ?? 0);
 
 const toggleSidebar = () => {
   isCollapsed.value = !isCollapsed.value;
 };
+
+watch(
+  () => [authStore.isAuthenticated, route.path] as const,
+  ([autenticado, caminho]) => {
+    if (!autenticado) {
+      examesStore.limparVencidos24h();
+      return;
+    }
+    void examesStore.atualizarVencidos24h();
+    if (caminho === '/dashboard') void useDashboardStore().atualizarIndicadores();
+  },
+  { immediate: true },
+);
 
 // Close mobile sidebar on route change
 watch(
