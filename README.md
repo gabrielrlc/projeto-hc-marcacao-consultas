@@ -153,6 +153,12 @@ python scripts/popular_fila_demo.py --importar --db data/app.db
 ```
 O script usa a própria API (transições válidas e auditoria). O `--db` só serve para criar prazos de 24h vencidos.
 
+Para preparar o banco da demonstração em um comando (pare o `./dev.sh` antes; o banco anterior é copiado para `data/app.db.bak-...`):
+```bash
+scripts/preparar_demo.sh limpo      # banco vazio: a importação é feita ao vivo
+scripts/preparar_demo.sh completo   # importa a planilha e cria exemplos de todos os status
+```
+
 ---
 
 ## 🚀 Opções de Deploy em Servidores e VMs
