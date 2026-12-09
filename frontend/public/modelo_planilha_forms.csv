@@ -9,3 +9,331 @@ Carimbo de data/hora,Exame desejado,Data do retorno com o profissional que solic
 20/11/2026 11:20:56,Tomografia de tórax,22/12/2026,Paciente Anonimizado 07,1128901,44,Paulista,890009,(81) 98333-6677
 20/11/2026 14:02:33,Ecocardiograma,30/12/2026,Paciente Sem Cadastro,1999999,60,Recife,899999,(81) 98444-8899
 20/11/2026 14:30:10,Densitometria óssea,05/01/2027,Paciente Anonimizado 10,1153456,66,Recife,890013,(81) 99555-0011
+28/11/2026 14:53:31,Hemograma completo,20/12/2026,Paciente Teste 0233,2000233,26,Garanhuns,,(87) 92627-8288
+01/12/2026 16:52:30,Mamografia,30/01/2027,Paciente Teste 0164,2000164,42,Olinda,,(81) 94067-3213
+05/12/2026 14:18:41,Colonoscopia,04/02/2027,Paciente Teste 0012,2000012,89,Recife,,(81) 92791-4761
+06/12/2026 08:22:19,Hemograma completo,,Paciente Teste 0079,2000079,82,Recife,,(81) 98598-2876
+07/12/2026 16:38:38,Mamografia,,Paciente Teste 0060,2000060,52,Recife,,(81) 93425-7839
+26/11/2026 07:39:52,Colonoscopia,21/12/2026,Paciente Teste 0059,2000059,38,Recife,900062,(81) 98949-8376
+26/11/2026 08:00:27,Hemograma completo,13/02/2027,Paciente Teste 0253,2000253,48,Gravatá,900278,(81) 96311-5473
+26/11/2026 08:09:19,Hemograma completo,,Paciente Teste 0047,2000047,44,Recife,900049,(81) 99907-4608
+26/11/2026 08:44:02,Tomografia de abdome,16/12/2026,Paciente Teste 0274,2000274,13,Petrolina,900300,(87) 98013-7745
+26/11/2026 08:49:00,Mapeamento de retina,18/12/2026,Paciente Teste 0243,2000243,38,Recife,900266,(81) 93048-3614
+26/11/2026 09:37:50,Tomografia de abdome,24/01/2027,Paciente Teste 0110,2000110,31,Recife,900118,(81) 94265-3719
+26/11/2026 09:38:20,Mamografia,,Paciente Teste 0042,2000042,19,Paulista,900043,(81) 91510-3293
+26/11/2026 10:38:20,Mamografia,,Paciente Teste 0042,2000042,19,Paulista,900043,(81) 91510-3293
+26/11/2026 11:18:19,Densitometria óssea,11/12/2026,Paciente Teste 0247,2000247,71,Recife,900271,(81) 94040-8348
+26/11/2026 11:45:51,Mamografia,15/12/2026,Paciente Teste 0179,2000179,52,Jaboatão dos Guararapes,900194,(81) 91316-9485
+26/11/2026 13:38:20,Mamografia,31/12/2026,Paciente Teste 0042,2000042,19,Paulista,900043,(81) 91510-3293
+26/11/2026 13:52:24,Densitometria óssea,13/12/2026,Paciente Teste 0242,2000242,150,Jaboatão dos Guararapes,900265,(81) 99878-5584
+26/11/2026 14:01:54,Ressonância de crânio,06/01/2027,Paciente Teste 0219,2000219,26,João Pessoa,900238,(83) 92770-8824
+26/11/2026 14:01:54,Mapeamento de retina,24/12/2026,Paciente Teste 0219,2000219,26,João Pessoa,900239,(83) 92770-8824
+26/11/2026 14:59:19,Hemograma completo,,Paciente Teste 0074,2000074,65,Igarassu,900077,(81) 94158-2653
+26/11/2026 15:08:39,Espirometria com broncodilatador,02/12/2026,Paciente Teste 0010,2000017,53,Petrolina,900011,(87) 97103-9442
+26/11/2026 15:39:35,Espirometria,,Paciente Teste 0104,2000104,26,Cabo de Santo Agostinho,900112,(81) 96101-9827
+26/11/2026 15:54:44,Ressonância de crânio,11/01/2027,Paciente Teste 0225,2000225,71,Serra Talhada,900246,(87) 94695-6403
+26/11/2026 16:01:12,INR,18/12/2026,Paciente Teste 0095,2000095,29,Garanhuns,900101,(87) 96740-3769
+26/11/2026 16:39:37,Cintilografia miocárdica,08/12/2026,Paciente Teste 0061,2000061,46,Serra Talhada,900064,(87) 94339-2704
+26/11/2026 16:53:38,Mapeamento de retina,,Paciente Teste 0123,2000123,28,João Pessoa,900132,(83) 97032-1297
+26/11/2026 19:01:12,INR,18/01/2027,Paciente Teste 0095,2000095,29,Garanhuns,900102,(87) 96740-3769
+27/11/2026 07:36:58,BERA,,Paciente Teste 0220,2000220,48,Olinda,900240,(81) 94836-8380
+27/11/2026 08:01:16,Mamografia,09/12/2026,Paciente Teste 0204,  ,53,Recife,900222,(81) 99916-4113
+27/11/2026 09:45:41,INR,05/01/2027,Paciente Teste 0065,2000065,23,Abreu e Lima,900068,(81) 91079-4440
+27/11/2026 10:40:57,Ressonância de crânio,21/12/2026,Paciente Teste 0093,2000093,53,Serra Talhada,900099,(87) 97962-6600
+27/11/2026 10:51:41,Colonoscopia,20/01/2027,Paciente Teste 0171,2000171,59,Recife,900185,(81) 99560-1163
+27/11/2026 10:51:41,INR,17/12/2026,Paciente Teste 0171,2000171,59,Recife,900186,(81) 99560-1163
+27/11/2026 10:54:47,Colonoscopia,,Paciente Teste 0001,2000001,58,Vitória de Santo Antão,900001,(81) 99888-5513
+27/11/2026 11:37:50,Tomografia de abdome,07/01/2027,Paciente Teste 0110,2000110,31,Recife,900118,(81) 94265-3719
+27/11/2026 12:04:07,Espirometria,,Paciente Teste 0169,2000169,11,Garanhuns,900183,(87) 97492-3875
+27/11/2026 12:16:54,Mamografia,15/02/2027,Paciente Teste 0271,2000271,40,Gravatá,900297,(81) 91029-3484
+27/11/2026 12:28:09,Ecocardiograma,26/01/2027,Paciente Teste 0026,2000026,73,Recife,900027,(81) 99494-5225
+27/11/2026 12:48:44,USG vias urinárias,14/02/2027,Paciente Teste 0234,2000234,30,Paulista,900256,(81) 93406-2812
+27/11/2026 13:17:06,Cintilografia miocárdica,16/12/2026,Paciente Teste 0119,2000119,84,Jaboatão dos Guararapes,900127,(81) 92364-2209
+27/11/2026 14:22:46,Ecocardiograma,,Paciente Teste 0045,2000052,86,Arcoverde,900047,(87) 95596-4826
+27/11/2026 14:30:20,Mapeamento de retina,03/12/2026,Paciente Teste 0056,2000056,20,Recife,900058,(81) 99833-7733
+27/11/2026 14:36:44,Tomografia de abdome,,Paciente Teste 0080,2000080,57,Caruaru,900084,(81) 98051-7305
+27/11/2026 14:52:31,Hemograma completo,19/12/2026,Paciente Teste 0152,2000152,78,Igarassu,900164,(81) 95902-9954
+27/11/2026 15:13:16,Hemograma completo,11/01/2027,Paciente Teste 0244,2000244,18,Recife,900267,(81) 91177-1058
+27/11/2026 15:16:55,Ressonância de crânio,10/12/2026,Paciente Teste 0068,2000068,45,Recife,900071,(81) 96502-8040
+27/11/2026 15:31:08,Cintilografia miocárdica,03/02/2027,Paciente Teste 0134,2000134,22,Recife,900144,(81) 95315-9651
+27/11/2026 15:44:57,Colonoscopia,22/01/2027,Paciente Teste 0143,2000143,59,Recife,900155,(81) 91406-2206
+27/11/2026 15:55:01,Hemograma completo,17/12/2026,Paciente Teste 0156,2000156,7,Maceió,900168,(82) 93011-1633
+27/11/2026 17:03:15,Ultrassonografia de abdome total,15/01/2027,Paciente Teste 0168,2000168,7,Jaboatão dos Guararapes,900182,(81) 91959-4409
+27/11/2026 17:05:43,Cintilografia miocárdica,12/02/2027,Paciente Teste 0051,2000051,18,Olinda,900053,(81) 98249-9017
+27/11/2026 17:09:53,Ultrassonografia de abdome total,07/12/2026,Paciente Teste 0149,2000149,9,Caruaru,900161,(81) 99185-3301
+27/11/2026 17:11:29,INR,,Paciente Teste 0035,2000035,31,Recife,900036,(81) 93856-5231
+27/11/2026 17:14:44,Hemograma completo,04/02/2027,Paciente Teste 0215,2000215,16,Recife,900234,(81) 93752-4504
+27/11/2026 17:35:20,Hemograma completo,15/12/2026,Paciente Teste 0005,2000005,32,Gravatá,900005,(81) 94277-5563
+27/11/2026 23:55:01,Hemograma completo,02/01/2027,Paciente Teste 0156,2000156,7,Maceió,900168,(82) 93011-1633
+28/11/2026 01:35:20,Hemograma completo,16/12/2026,Paciente Teste 0005,2000005,32,Gravatá,900005,(81) 94277-5563
+28/11/2026 08:16:00,Ultrassom de tireoide,10/12/2026,Paciente Teste 0148,2000148,59,Arcoverde,900160,(87) 92427-2672
+28/11/2026 09:00:50,Densitometria óssea,11/02/2027,Paciente Teste 0086,2000086,7,Jaboatão dos Guararapes,900091,sem telefone
+28/11/2026 10:34:21,Colonoscopia,18/12/2026,Paciente Teste 0003,2000003,18,Recife,900003,(81) 91955-3834
+28/11/2026 11:44:06,Tomografia de abdome,23/12/2026,Paciente Teste 0239,2000239,9,Olinda,900262,(81) 95074-1080
+28/11/2026 12:37:36,Densitometria óssea,15/02/2027,Paciente Teste 0120,2000120,61,Recife,900128,(81) 97435-8574
+28/11/2026 13:24:12,Ultrassom obstétrico,15/12/2026,Paciente Teste 0121,2000121,21,Caruaru,900129,(81) 98229-2643
+28/11/2026 14:33:16,Ecocardiograma,03/02/2027,Paciente Teste 0261,2000261,28,Recife,900287,(81) 98256-5655
+28/11/2026 14:50:35,USG vias urinárias,27/12/2026,Paciente Teste 0258,2000258,34,Caruaru,900284,(81) 92585-9163
+28/11/2026 14:53:31,Hemograma completo,20/12/2026,Paciente Teste 0233,2000233,26,Garanhuns,,(87) 92627-8288
+28/11/2026 16:23:09,Tomografia de abdome,12/12/2026,Paciente Teste 0114,2000114,48,Recife,900122,(81) 95298-7693
+28/11/2026 16:56:00,Ecocardiograma,28/12/2026,Paciente Teste 0029,2000029,43,Serra Talhada,900030,(87) 97236-3344
+28/11/2026 17:09:21,Ultrassom obstétrico,17/12/2026,Paciente Teste 0089,2000089,34,Recife,900094,(81) 99020-8473
+28/11/2026 17:21:25,USG vias urinárias,12/12/2026,Paciente Teste 0224,2000224,30,Recife,900244,(81) 93195-1564
+28/11/2026 20:21:25,USG vias urinárias,31/12/2026,Paciente Teste 0224,2000224,30,Recife,900245,(81) 93195-1564
+29/11/2026 07:02:22,Mapeamento de retina,25/11/2026,Paciente Teste 0058,2000058,150,Recife,900061,(81) 93029-3407
+29/11/2026 07:43:40,INR,,Paciente Teste 0018,2000018,6,Recife,900019,(81) 93913-8830
+29/11/2026 09:06:40,INR,07/02/2027,Paciente Teste 0131,2000131,40,Cabo de Santo Agostinho,900141,(81) 94266-5714
+29/11/2026 09:37:04,Ressonância de crânio,08/02/2027,Paciente Teste 0043,2000043,53,Recife,900044,(81) 98757-7701
+29/11/2026 09:37:04,Mapeamento de retina,,Paciente Teste 0043,2000043,53,Recife,900045,(81) 98757-7701
+29/11/2026 09:48:23,Densitometria óssea,10/12/2026,Paciente Teste 0136,2000136,85,Jaboatão dos Guararapes,900146,(81) 91610-1337
+29/11/2026 10:06:40,INR,09/12/2026,Paciente Teste 0131,2000131,40,Cabo de Santo Agostinho,900141,(81) 94266-5714
+29/11/2026 11:16:23,Cintilografia miocárdica,01/02/2027,Paciente Teste 0259,2000259,69,Recife,900285,(81) 96987-5965
+29/11/2026 11:37:44,BERA,24/11/2026,Paciente Teste 0245,2000245,83,Petrolina,900268,(87) 91496-1441
+29/11/2026 13:09:03,Ecocardiograma,22/01/2027,Paciente Teste 0208,2000208,80,Cabo de Santo Agostinho,900226,(81) 94306-4137
+29/11/2026 13:17:21,Densitometria óssea,17/01/2027,Paciente Teste 0050,2000057,26,Garanhuns,900052,(87) 95836-4425
+29/11/2026 13:18:11,BERA,25/12/2026,Paciente Teste 0030,2000030,8,Garanhuns,900031,(87) 92575-6051
+29/11/2026 13:29:26,BERA,12/12/2026,Paciente Teste 0237,2000237,25,Recife,900259,(81) 98579-2159
+29/11/2026 13:30:14,Colonoscopia,15/02/2027,Paciente Teste 0159,2000159,58,Recife,900171,(81) 92099-8484
+29/11/2026 13:30:14,INR,03/12/2026,Paciente Teste 0159,2000159,58,Recife,900172,(81) 92099-8484
+29/11/2026 13:47:03,Tomografia de abdome,31/12/2026,Paciente Teste 0212,2000212,19,Recife,900231,(81) 93395-1757
+29/11/2026 14:10:52,INR,25/11/2026,Paciente Teste 0230,2000230,40,Maceió,900251,(82) 95520-6266
+29/11/2026 14:16:47,Ultrassom de tireoide,22/12/2026,Paciente Teste 0160,2000160,67,Cabo de Santo Agostinho,900173,(81) 96871-4550
+29/11/2026 14:18:15,Ressonância de crânio,30/12/2026,Paciente Teste 0155,2000155,20,Jaboatão dos Guararapes,900167,(81) 99893-1790
+29/11/2026 15:11:11,Hemograma completo,,Paciente Teste 0034,2000034,58,Recife,900035,(81) 91078-2833
+29/11/2026 16:22:49,BERA,27/01/2027,Paciente Teste 0260,2000260,16,Gravatá,900286,(81) 93997-6415
+29/11/2026 17:51:28,INR,07/01/2027,Paciente Teste 0066,2000066,23,Gravatá,900069,(81) 95194-7281
+30/11/2026 04:22:49,BERA,05/02/2027,Paciente Teste 0260,2000260,16,Gravatá,900286,(81) 93997-6415
+30/11/2026 07:32:41,Ecocardiograma,,Paciente Teste 0044,2000044,44,Recife,900046,(81) 97442-3475
+30/11/2026 07:33:09,Ressonância de crânio,16/12/2026,Paciente Teste 0038,2000038,24,Paulista,900039,(81) 95916-3521
+30/11/2026 07:41:41,Tomografia de abdome,,Paciente Teste 0256,2000256,42,Camaragibe,993839,(81) 97159-2962
+30/11/2026 07:56:49,Hemograma completo,23/12/2026,Paciente Teste 0025,2000025,27,Paulista,900026,(81) 92388-8300
+30/11/2026 08:40:14,INR,28/11/2026,Paciente Teste 0222,2000222,58,Caruaru,900242,(81) 93074-6373
+30/11/2026 08:54:59,Ultrassonografia de abdome total,13/12/2026,Paciente Teste 0181,2000181,89,Recife,900197,(81) 96241-9376
+30/11/2026 09:02:49,Colonoscopia,06/12/2026,Paciente Teste 0041,2000041,33,Recife,900042,(81) 99293-3516
+30/11/2026 09:59:19,INR,,Paciente Teste 0176,2000176,46,Recife,900191,(81) 99946-9940
+30/11/2026 10:00:52,INR,14/01/2027,Paciente Teste 0014,2000014,69,Gravatá,900015,(81) 98207-3189
+30/11/2026 10:13:04,Ressonância de crânio,,Paciente Teste 0076,2000076,42,Recife,900079,(81) 96122-6549
+30/11/2026 10:13:04,Mapeamento de retina,17/01/2027,Paciente Teste 0076,2000076,42,Recife,900080,(81) 96122-6549
+30/11/2026 10:49:01,Mamografia,18/12/2026,Paciente Teste 0085,2000085,23,Recife,900090,(81) 97955-7147
+30/11/2026 11:28:34,Cintilografia miocárdica,,Paciente Teste 0139,2000139,35,Camaragibe,900149,(81) 94870-9153
+30/11/2026 11:37:32,Cintilografia miocárdica,,Paciente Teste 0251,2000251,80,Recife,900276,(81) 94933-3716
+30/11/2026 11:52:06,Tomografia de abdome,30/11/2026,Paciente Teste 0207,2000207,42,Paulista,900225,(81) 93210-4747
+30/11/2026 13:13:17,INR,31/01/2027,Paciente Teste 0221,2000221,70,Olinda,900241,(81) 91593-3796
+30/11/2026 14:28:34,Cintilografia miocárdica,,Paciente Teste 0139,2000139,35,Camaragibe,900150,(81) 94870-9153
+30/11/2026 15:06:57,Colonoscopia,,Paciente Teste 0144,2000144,63,Garanhuns,900156,(87) 99861-5390
+30/11/2026 15:24:15,Ressonância de crânio,26/11/2026,Paciente Teste 0100,2000100,88,Recife,900108,(81) 99497-2921
+30/11/2026 16:16:47,Ultrassom de tireoide,13/01/2027,Paciente Teste 0160,2000160,67,Cabo de Santo Agostinho,900173,(81) 96871-4550
+30/11/2026 16:29:04,Cintilografia miocárdica,22/12/2026,Paciente Teste 0028,2000028,60,Garanhuns,900029,(87) 98379-3661
+30/11/2026 16:29:10,USG vias urinárias,01/01/2027,Paciente Teste 0117,2000117,70,Recife,900125,(81) 92694-6799
+30/11/2026 17:06:24,Espirometria com broncodilatador,,Paciente Teste 0141,2000141,5,Recife,900152,(81) 93421-2205
+30/11/2026 18:22:49,BERA,04/01/2027,Paciente Teste 0260,2000260,16,Gravatá,900286,(81) 93997-6415
+30/11/2026 20:16:47,Ultrassom de tireoide,,Paciente Teste 0160,2000160,67,Cabo de Santo Agostinho,900173,(81) 96871-4550
+01/12/2026 07:23:05,Colonoscopia,09/02/2027,Paciente Teste 0017,2000017,59,Caruaru,900018,(81) 98589-2009
+01/12/2026 07:52:06,Tomografia de abdome,08/02/2027,Paciente Teste 0207,2000207,42,Paulista,900225,(81) 93210-4747
+01/12/2026 09:40:05,Hemograma completo,10/02/2027,Paciente Teste 0177,2000177,33,Salgueiro,900192,(87) 98265-1181
+01/12/2026 09:46:35,Ressonância de crânio,17/12/2026,Paciente Teste 0246,2000246,46,Garanhuns,900269,(87) 96879-6398
+01/12/2026 09:46:35,Mapeamento de retina,10/12/2026,Paciente Teste 0246,2000246,46,Garanhuns,900270,(87) 96879-6398
+01/12/2026 10:28:13,Espirometria,10/01/2027,Paciente Teste 0186,2000186,58,Garanhuns,900202,(87) 98149-9132
+01/12/2026 10:46:50,INR,10/02/2027,Paciente Teste 0099,2000099,30,Arcoverde,900107,(87) 92558-7919
+01/12/2026 10:55:12,Mamografia,,Paciente Teste 0033,2000033,42,Recife,991043,(81) 93462-8064
+01/12/2026 10:56:56,INR,16/01/2027,Paciente Teste 0115,2000115,43,Camaragibe,900123,(81) 94298-9655
+01/12/2026 11:04:35,Ressonância de crânio,10/12/2026,Paciente Teste 0013,2000013,53,Recife,900014,(81) 91955-2697
+01/12/2026 11:33:09,Ressonância de crânio,26/11/2026,Paciente Teste 0038,2000038,24,Paulista,900039,(81) 95916-3521
+01/12/2026 12:06:57,Colonoscopia,26/01/2027,Paciente Teste 0144,2000144,63,Garanhuns,900156,(87) 99861-5390
+01/12/2026 12:16:26,Colonoscopia,,Paciente Teste 0006,2000006,75,Olinda,900006,(81) 92314-5437
+01/12/2026 12:16:26,INR,09/02/2027,Paciente Teste 0006,2000006,75,Olinda,900007,(81) 92314-5437
+01/12/2026 13:01:35,BERA,15/01/2027,Paciente Teste 0206,2000206,22,Vitória de Santo Antão,900224,(81) 91946-4670
+01/12/2026 13:36:07,Hemograma completo,29/11/2026,Paciente Teste 0008,2000008,55,Camaragibe,900009,(81) 96536-3787
+01/12/2026 14:08:07,Cintilografia miocárdica,09/12/2026,Paciente Teste 0064,2000064,49,Serra Talhada,990572,(87) 92073-4130
+01/12/2026 14:13:00,Ressonância de crânio,12/12/2026,Paciente Teste 0130,2000130,22,Recife,900139,(81) 96075-1823
+01/12/2026 14:13:00,Mapeamento de retina,,Paciente Teste 0130,2000130,22,Recife,900140,(81) 96075-1823
+01/12/2026 14:38:45,Cintilografia miocárdica,27/01/2027,Paciente Teste 0162,2000162,59,Recife,900175,(81) 94998-6670
+01/12/2026 15:04:37,Cintilografia miocárdica,,Paciente Teste 0072,2000072,42,Recife,900075,(81) 93276-3474
+01/12/2026 15:06:57,Colonoscopia,12/02/2027,Paciente Teste 0144,2000144,63,Garanhuns,900156,(87) 99861-5390
+01/12/2026 15:32:49,Colonoscopia,10/12/2026,Paciente Teste 0007,2000007,85,Abreu e Lima,900008,(81) 96487-2694
+01/12/2026 15:33:26,Hemograma completo,31/12/2026,Paciente Teste 0024,2000024,91,Camaragibe,900025,(81) 94627-3574
+01/12/2026 15:34:24,Tomografia de abdome,03/01/2027,Paciente Teste 0232,2000232,54,Petrolina,900253,(87) 94962-5731
+01/12/2026 15:48:33,Cintilografia miocárdica,15/12/2026,Paciente Teste 0138,2000138,25,Salgueiro,900148,(87) 93096-8646
+01/12/2026 15:50:31,Hemograma completo,01/12/2026,Paciente Teste 0223,2000223,0,Paulista,900243,(81) 93205-3365
+01/12/2026 15:54:45,Hemograma completo,10/12/2026,Paciente Teste 0073,  ,74,Recife,900076,(81) 97975-2933
+01/12/2026 16:02:41,Hemograma completo,11/12/2026,Paciente Teste 0172,2000172,43,Serra Talhada,900187,(87) 95555-1983
+01/12/2026 16:52:30,Mamografia,30/01/2027,Paciente Teste 0164,2000164,42,Olinda,,(81) 94067-3213
+01/12/2026 17:04:24,Hemograma completo,12/02/2027,Paciente Teste 0102,2000102,31,Recife,900110,(81) 97513-6515
+01/12/2026 17:05:48,Mapeamento de retina,01/12/2026,Paciente Teste 0071,2000071,10,Recife,900074,(81) 98141-7452
+01/12/2026 18:34:24,Tomografia de abdome,14/12/2026,Paciente Teste 0232,2000232,54,Petrolina,900254,(87) 94962-5731
+01/12/2026 22:29:10,USG vias urinárias,11/12/2026,Paciente Teste 0117,2000117,70,Recife,900125,(81) 92694-6799
+02/12/2026 01:48:33,Cintilografia miocárdica,,Paciente Teste 0138,2000138,25,Salgueiro,900148,(87) 93096-8646
+02/12/2026 05:36:07,Hemograma completo,12/01/2027,Paciente Teste 0008,2000008,55,Camaragibe,900009,(81) 96536-3787
+02/12/2026 07:09:14,Ultrassom obstétrico,,Paciente Teste 0027,2000027,74,Petrolina,900028,(87) 96021-2798
+02/12/2026 07:16:53,Colonoscopia,24/01/2027,Paciente Teste 0203,2000203,60,Caruaru,900220,(81) 94389-7527
+02/12/2026 07:16:53,INR,18/01/2027,Paciente Teste 0203,2000203,60,Caruaru,900221,(81) 94389-7527
+02/12/2026 07:57:20,Mamografia,17/01/2027,Paciente Teste 0262,2000269,47,Jaboatão dos Guararapes,900288,(81) 92613-4964
+02/12/2026 08:48:33,Cintilografia miocárdica,,Paciente Teste 0138,2000138,25,Salgueiro,900148,(87) 93096-8646
+02/12/2026 09:06:14,Colonoscopia,,Paciente Teste 0157,2000157,51,Cabo de Santo Agostinho,900169,(81) 91555-6141
+02/12/2026 09:44:57,Tomografia de abdome,30/01/2027,Paciente Teste 0111,2000111,29,Serra Talhada,900119,(87) 96933-1186
+02/12/2026 09:57:04,Ressonância de crânio,,Paciente Teste 0049,2000049,35,Recife,900051,(81) 95064-1791
+02/12/2026 11:08:57,Hemograma completo,17/12/2026,Paciente Teste 0167,2000167,35,Recife,900181,(81) 99465-8476
+02/12/2026 11:27:49,Hemograma completo,18/01/2027,Paciente Teste 0128,2000128,34,Jaboatão dos Guararapes,900137,(81) 98587-5409
+02/12/2026 12:16:45,Hemograma completo,,Paciente Teste 0193,2000193,79,Petrolina,900209,(87) 97954-2268
+02/12/2026 13:02:52,Densitometria óssea,25/11/2026,Paciente Teste 0048,2000048,90,Serra Talhada,900050,(87) 96691-6315
+02/12/2026 13:25:46,BERA,25/11/2026,Paciente Teste 0257,2000257,54,Jaboatão dos Guararapes,900283,(81) 91387-7184
+02/12/2026 14:48:13,Mamografia,17/12/2026,Paciente Teste 0263,2000263,83,Jaboatão dos Guararapes,900289,(81) 95344-2732
+02/12/2026 16:55:55,INR,07/01/2027,Paciente Teste 0187,2000187,70,Paulista,900203,(81) 93024-6527
+02/12/2026 16:59:15,Ressonância de crânio,21/01/2027,Paciente Teste 0209,2000209,45,Jaboatão dos Guararapes,900227,(81) 99062-1030
+02/12/2026 17:25:58,Ecocardiograma,21/12/2026,Paciente Teste 0052,2000052,77,Gravatá,900054,(81) 99330-9928
+02/12/2026 17:29:56,Ultrassom obstétrico,03/02/2027,Paciente Teste 0011,2000011,24,Igarassu,900012,(81) 98458-1913
+02/12/2026 21:04:37,Cintilografia miocárdica,,Paciente Teste 0072,2000072,42,Recife,900075,(81) 93276-3474
+02/12/2026 23:08:57,Hemograma completo,09/02/2027,Paciente Teste 0167,2000167,35,Recife,900181,(81) 99465-8476
+03/12/2026 07:32:35,Densitometria óssea,20/01/2027,Paciente Teste 0116,2000116,25,Caruaru,900124,(81) 96507-1585
+03/12/2026 08:06:06,Densitometria óssea,,Paciente Teste 0142,2000142,48,Recife,900153,(81) 94196-4428
+03/12/2026 08:12:25,Ressonância de crânio,,Paciente Teste 0096,2000096,20,Caruaru,900103,(81) 98703-2228
+03/12/2026 08:12:25,Mapeamento de retina,24/01/2027,Paciente Teste 0096,2000096,20,Caruaru,900104,(81) 98703-2228
+03/12/2026 08:14:42,Ultrassom de tireoide,13/01/2027,Paciente Teste 0191,2000191,49,Olinda,900207,(81) 98431-4580
+03/12/2026 08:21:27,Ecocardiograma,15/12/2026,Paciente Teste 0198,2000205,60,Olinda,900214,(81) 92322-5632
+03/12/2026 08:41:53,BERA,10/01/2027,Paciente Teste 0205,2000205,150,Jaboatão dos Guararapes,900223,(81) 99035-2087
+03/12/2026 10:09:41,Ultrassom de tireoide,19/12/2026,Paciente Teste 0146,2000146,39,Caruaru,900158,(81) 96415-1778
+03/12/2026 10:44:56,Ultrassom de tireoide,,Paciente Teste 0036,2000036,64,Igarassu,900037,sem telefone
+03/12/2026 10:56:12,Colonoscopia,,Paciente Teste 0084,2000084,25,Arcoverde,900088,(87) 98894-9283
+03/12/2026 10:56:12,Hemograma completo,09/12/2026,Paciente Teste 0084,2000084,25,Arcoverde,900089,(87) 98894-9283
+03/12/2026 11:06:06,Densitometria óssea,18/12/2026,Paciente Teste 0142,2000142,48,Recife,900154,(81) 94196-4428
+03/12/2026 11:59:15,Ultrassom obstétrico,15/02/2027,Paciente Teste 0002,2000002,29,Paulista,900002,(81) 95511-7478
+03/12/2026 12:58:13,Colonoscopia,07/02/2027,Paciente Teste 0188,2000188,21,Jaboatão dos Guararapes,900204,(81) 92263-8731
+03/12/2026 13:11:47,Densitometria óssea,,Paciente Teste 0037,2000037,85,Recife,900038,(81) 95423-3380
+03/12/2026 13:39:01,Ressonância de crânio,03/12/2026,Paciente Teste 0137,2000137,54,Recife,900147,(81) 97164-7510
+03/12/2026 14:25:46,BERA,,Paciente Teste 0257,2000257,54,Jaboatão dos Guararapes,900283,(81) 91387-7184
+03/12/2026 15:04:53,Mamografia,20/01/2027,Paciente Teste 0210,2000210,27,Petrolina,900228,(87) 99477-7777
+03/12/2026 16:04:53,Mamografia,18/12/2026,Paciente Teste 0210,2000210,27,Petrolina,900228,(87) 99477-7777
+03/12/2026 17:13:27,Densitometria óssea,09/12/2026,Paciente Teste 0201,2000201,77,Caruaru,900218,(81) 99322-9728
+03/12/2026 18:25:46,BERA,09/12/2026,Paciente Teste 0257,2000257,54,Jaboatão dos Guararapes,900283,(81) 91387-7184
+04/12/2026 02:04:53,Mamografia,15/01/2027,Paciente Teste 0210,2000210,27,Petrolina,900228,(87) 99477-7777
+04/12/2026 07:50:57,Mapeamento de retina,25/11/2026,Paciente Teste 0105,2000105,61,Recife,900113,(81) 97787-2049
+04/12/2026 09:14:01,Mamografia,,Paciente Teste 0088,2000088,36,Recife,900093,(81) 92490-4534
+04/12/2026 09:40:16,Ressonância de crânio,29/12/2026,Paciente Teste 0178,2000178,73,Vitória de Santo Antão,900193,(81) 95249-6187
+04/12/2026 10:24:52,BERA,06/01/2027,Paciente Teste 0147,2000147,1,Cabo de Santo Agostinho,900159,(81) 92824-4886
+04/12/2026 10:35:49,Densitometria óssea,18/12/2026,Paciente Teste 0211,2000211,27,Recife,900229,(81) 98874-6923
+04/12/2026 10:44:07,Colonoscopia,09/02/2027,Paciente Teste 0200,2000200,61,Gravatá,900216,(81) 96167-6517
+04/12/2026 10:44:07,INR,09/12/2026,Paciente Teste 0200,2000200,61,Gravatá,900217,(81) 96167-6517
+04/12/2026 11:30:32,Mapeamento de retina,12/02/2027,Paciente Teste 0112,2000112,41,Paulista,900120,(81) 93489-3964
+04/12/2026 11:53:05,Hemograma completo,15/02/2027,Paciente Teste 0135,2000135,80,Recife,900145,(81) 96452-7078
+04/12/2026 12:05:39,Densitometria óssea,17/12/2026,Paciente Teste 0109,2000109,30,Caruaru,900117,(81) 95828-1639
+04/12/2026 12:08:09,INR,,Paciente Teste 0202,2000209,59,Cabo de Santo Agostinho,900219,(81) 95223-5962
+04/12/2026 12:21:05,Mapeamento de retina,11/01/2027,Paciente Teste 0214,2000214,88,Jaboatão dos Guararapes,900233,(81) 92182-4794
+04/12/2026 12:38:17,Densitometria óssea,10/12/2026,Paciente Teste 0267,2000267,24,Recife,900293,(81) 94221-9997
+04/12/2026 13:14:51,Hemograma completo,,Paciente Teste 0103,2000103,79,Vitória de Santo Antão,900111,(81) 96700-4725
+04/12/2026 13:35:49,Densitometria óssea,,Paciente Teste 0211,2000211,27,Recife,900230,(81) 98874-6923
+04/12/2026 15:52:38,Colonoscopia,26/12/2026,Paciente Teste 0238,2000238,18,Caruaru,900260,(81) 93213-8121
+04/12/2026 15:52:38,INR,15/12/2026,Paciente Teste 0238,2000238,18,Caruaru,900261,(81) 93213-8121
+04/12/2026 16:05:39,Densitometria óssea,29/12/2026,Paciente Teste 0109,2000109,30,Caruaru,900117,(81) 95828-1639
+04/12/2026 17:54:12,Tomografia de abdome,13/01/2027,Paciente Teste 0194,2000194,32,Garanhuns,900210,(87) 98296-5098
+05/12/2026 05:14:01,Mamografia,12/12/2026,Paciente Teste 0088,2000088,36,Recife,900093,(81) 92490-4534
+05/12/2026 07:06:55,Hemograma completo,14/12/2026,Paciente Teste 0118,2000118,19,Vitória de Santo Antão,900126,(81) 92169-7341
+05/12/2026 07:47:38,Hemograma completo,16/12/2026,Paciente Teste 0165,2000165,78,Recife,900178,(81) 96465-5499
+05/12/2026 08:59:47,Ultrassom obstétrico,15/12/2026,Paciente Teste 0175,2000175,64,Recife,900190,(81) 95976-6885
+05/12/2026 09:48:52,Tomografia de abdome,20/01/2027,Paciente Teste 0129,2000129,85,Recife,900138,(81) 96731-3925
+05/12/2026 09:53:54,Hemograma completo,12/12/2026,Paciente Teste 0235,2000235,36,Maceió,900257,(82) 91219-5699
+05/12/2026 10:47:38,Hemograma completo,27/11/2026,Paciente Teste 0165,2000165,78,Recife,900179,(81) 96465-5499
+05/12/2026 11:56:41,Mapeamento de retina,04/12/2026,Paciente Teste 0081,2000081,18,Recife,900085,(81) 94674-3851
+05/12/2026 11:57:39,Colonoscopia,,Paciente Teste 0229,2000229,150,Recife,900250,(81) 99053-5325
+05/12/2026 12:58:37,BERA,09/02/2027,Paciente Teste 0055,2000055,49,Serra Talhada,900057,(87) 97694-5838
+05/12/2026 12:58:39,Ultrassom obstétrico,10/12/2026,Paciente Teste 0133,2000133,4,Recife,900143,(81) 95067-4407
+05/12/2026 13:05:39,Densitometria óssea,05/12/2026,Paciente Teste 0109,2000109,30,Caruaru,900117,(81) 95828-1639
+05/12/2026 13:10:46,Ecocardiograma,26/12/2026,Paciente Teste 0255,2000255,71,Olinda,900281,(81) 99841-7204
+05/12/2026 13:53:55,Cintilografia miocárdica,12/02/2027,Paciente Teste 0228,2000228,39,Recife,900249,(81) 94484-8170
+05/12/2026 14:18:41,Colonoscopia,04/02/2027,Paciente Teste 0012,2000012,89,Recife,,(81) 92791-4761
+05/12/2026 14:19:37,Ressonância de crânio,,Paciente Teste 0092,2000092,71,João Pessoa,900097,(83) 91277-9979
+05/12/2026 14:19:37,Mapeamento de retina,17/12/2026,Paciente Teste 0092,2000092,71,João Pessoa,900098,(83) 91277-9979
+06/12/2026 01:53:54,Hemograma completo,,Paciente Teste 0235,2000235,36,Maceió,900257,(82) 91219-5699
+06/12/2026 08:20:59,Mapeamento de retina,01/12/2026,Paciente Teste 0125,2000125,58,Abreu e Lima,900134,(81) 91271-5258
+06/12/2026 08:22:19,Hemograma completo,,Paciente Teste 0079,2000079,82,Recife,,(81) 98598-2876
+06/12/2026 08:40:37,Colonoscopia,,Paciente Teste 0075,2000075,77,Jaboatão dos Guararapes,900078,(81) 91192-3916
+06/12/2026 09:03:43,Mapeamento de retina,21/01/2027,Paciente Teste 0248,2000248,85,Jaboatão dos Guararapes,992572,(81) 94940-7916
+06/12/2026 09:11:59,BERA,01/01/2027,Paciente Teste 0183,2000183,150,João Pessoa,900199,(83) 97509-7761
+06/12/2026 09:36:37,Densitometria óssea,12/12/2026,Paciente Teste 0016,2000016,51,Camaragibe,900017,(81) 97122-4682
+06/12/2026 09:50:20,Cintilografia miocárdica,28/12/2026,Paciente Teste 0195,2000195,50,Olinda,900211,(81) 99891-4947
+06/12/2026 09:59:07,Ecocardiograma,,Paciente Teste 0009,2000009,84,Recife,900010,(81) 97063-6492
+06/12/2026 10:07:03,Hemograma completo,10/01/2027,Paciente Teste 0023,2000023,37,Gravatá,900024,(81) 93222-6017
+06/12/2026 10:08:42,Hemograma completo,,Paciente Teste 0231,2000231,46,Recife,900252,(81) 92880-4420
+06/12/2026 10:48:53,Colonoscopia,09/12/2026,Paciente Teste 0106,2000106,51,Serra Talhada,900114,(87) 97305-8187
+06/12/2026 10:53:54,Hemograma completo,25/11/2026,Paciente Teste 0235,2000235,36,Maceió,900257,(82) 91219-5699
+06/12/2026 11:10:16,Ressonância de crânio,06/01/2027,Paciente Teste 0094,2000094,41,Vitória de Santo Antão,900100,(81) 92202-1169
+06/12/2026 11:17:14,USG vias urinárias,19/12/2026,Paciente Teste 0140,2000140,27,Recife,900151,(81) 97837-6269
+06/12/2026 11:55:25,BERA,31/01/2027,Paciente Teste 0182,2000182,150,Recife,900198,(81) 93979-7808
+06/12/2026 12:39:04,Hemograma completo,09/01/2027,Paciente Teste 0077,2000077,84,Cabo de Santo Agostinho,900081,(81) 92507-7892
+06/12/2026 13:52:45,INR,,Paciente Teste 0053,2000053,21,Cabo de Santo Agostinho,900055,(81) 91987-7877
+06/12/2026 15:28:56,Tomografia de abdome,,Paciente Teste 0067,2000067,73,Camaragibe,900070,(81) 95162-7596
+06/12/2026 15:33:52,Hemograma completo,29/11/2026,Paciente Teste 0266,2000266,47,Olinda,900292,(81) 93102-3190
+06/12/2026 16:01:29,Mamografia,13/12/2026,Paciente Teste 0019,2000019,33,Arcoverde,900020,(87) 99507-5597
+06/12/2026 16:02:11,Colonoscopia,01/01/2027,Paciente Teste 0254,2000254,43,Jaboatão dos Guararapes,900279,(81) 98273-6694
+06/12/2026 16:02:11,INR,,Paciente Teste 0254,2000254,43,Jaboatão dos Guararapes,900280,(81) 98273-6694
+06/12/2026 16:46:50,Cintilografia miocárdica,18/12/2026,Paciente Teste 0190,2000190,36,Garanhuns,900206,(87) 98331-2839
+06/12/2026 16:58:07,Colonoscopia,19/12/2026,Paciente Teste 0180,2000180,80,Jaboatão dos Guararapes,900195,(81) 99213-2318
+06/12/2026 16:58:07,Hemograma completo,16/12/2026,Paciente Teste 0180,2000180,80,Jaboatão dos Guararapes,900196,(81) 99213-2318
+06/12/2026 17:29:17,Ultrassom obstétrico,,Paciente Teste 0240,2000247,69,Arcoverde,900263,(87) 95477-3188
+07/12/2026 07:18:03,Mapeamento de retina,13/12/2026,Paciente Teste 0241,2000241,150,Paulista,900264,(81) 97679-6195
+07/12/2026 07:19:47,Colonoscopia,,Paciente Teste 0126,2000126,43,Caruaru,900135,(81) 98329-3767
+07/12/2026 08:12:22,BERA,01/12/2026,Paciente Teste 0226,2000226,1,Recife,900247,(81) 99632-1717
+07/12/2026 08:33:18,Ultrassom de tireoide,28/01/2027,Paciente Teste 0108,2000108,82,Caruaru,900116,(81) 97104-2879
+07/12/2026 08:34:02,Tomografia de abdome,18/12/2026,Paciente Teste 0158,2000158,41,Paulista,900170,(81) 93982-4189
+07/12/2026 09:19:47,Colonoscopia,,Paciente Teste 0126,2000126,43,Caruaru,900135,(81) 98329-3767
+07/12/2026 09:32:05,BERA,04/01/2027,Paciente Teste 0213,2000213,86,Camaragibe,900232,(81) 96039-3646
+07/12/2026 09:46:53,INR,,Paciente Teste 0090,2000090,25,Recife,900095,(81) 95004-5019
+07/12/2026 09:54:13,Tomografia de abdome,23/12/2026,Paciente Teste 0272,2000272,35,Vitória de Santo Antão,900298,(81) 92545-8825
+07/12/2026 10:00:46,Hemograma completo,,Paciente Teste 0265,2000265,10,Camaragibe,900291,(81) 93662-8460
+07/12/2026 10:04:23,Colonoscopia,,Paciente Teste 0249,2000249,77,Camaragibe,900273,(81) 92239-6220
+07/12/2026 10:04:23,INR,11/12/2026,Paciente Teste 0249,2000249,77,Camaragibe,900274,(81) 92239-6220
+07/12/2026 10:14:22,Mapeamento de retina,12/01/2027,Paciente Teste 0252,2000252,29,Cabo de Santo Agostinho,900277,(81) 94298-5150
+07/12/2026 10:56:27,Hemograma completo,17/12/2026,Paciente Teste 0218,2000218,89,Paulista,900237,(81) 93810-5411
+07/12/2026 11:12:04,Mapeamento de retina,16/12/2026,Paciente Teste 0070,  ,43,Abreu e Lima,900073,(81) 95238-5010
+07/12/2026 11:12:47,Hemograma completo,09/12/2026,Paciente Teste 0113,2000113,71,Olinda,900121,(81) 92454-5065
+07/12/2026 11:32:05,BERA,05/01/2027,Paciente Teste 0213,2000213,86,Camaragibe,900232,(81) 96039-3646
+07/12/2026 12:06:19,INR,27/12/2026,Paciente Teste 0185,2000185,51,Recife,900201,(81) 91745-4953
+07/12/2026 12:12:30,Hemograma completo,08/01/2027,Paciente Teste 0270,2000270,56,Jaboatão dos Guararapes,900296,(81) 96360-3850
+07/12/2026 12:33:52,Hemograma completo,17/12/2026,Paciente Teste 0266,2000266,47,Olinda,900292,(81) 93102-3190
+07/12/2026 12:35:34,Ultrassonografia de abdome total,02/12/2026,Paciente Teste 0174,2000174,46,Caruaru,900189,(81) 94582-1569
+07/12/2026 12:40:13,INR,04/01/2027,Paciente Teste 0091,2000091,150,Recife,900096,(81) 94860-3612
+07/12/2026 15:15:21,Hemograma completo,02/02/2027,Paciente Teste 0227,2000227,49,Garanhuns,900248,(87) 93054-8668
+07/12/2026 16:20:34,Colonoscopia,27/12/2026,Paciente Teste 0273,2000273,81,Abreu e Lima,900299,(81) 96569-5833
+07/12/2026 16:23:35,Mamografia,12/02/2027,Paciente Teste 0021,2000021,60,Olinda,900022,(81) 99582-2661
+07/12/2026 16:33:52,Hemograma completo,,Paciente Teste 0266,2000266,47,Olinda,900292,(81) 93102-3190
+07/12/2026 16:38:38,Mamografia,,Paciente Teste 0060,2000060,52,Recife,,(81) 93425-7839
+07/12/2026 16:40:50,Colonoscopia,15/12/2026,Paciente Teste 0020,2000020,34,Paulista,900021,(81) 99599-6363
+07/12/2026 22:19:47,Colonoscopia,,Paciente Teste 0126,2000126,43,Caruaru,900135,(81) 98329-3767
+08/12/2026 07:45:34,Colonoscopia,22/12/2026,Paciente Teste 0132,2000132,56,Gravatá,900142,(81) 98145-3064
+08/12/2026 07:52:18,Ultrassom de tireoide,17/12/2026,Paciente Teste 0151,2000151,7,Jaboatão dos Guararapes,900163,(81) 97191-1787
+08/12/2026 09:15:27,Hemograma completo,12/01/2027,Paciente Teste 0040,2000040,12,Olinda,900041,(81) 95375-9204
+08/12/2026 09:23:48,Mamografia,17/12/2026,Paciente Teste 0153,2000153,21,Recife,900165,(81) 97545-8874
+08/12/2026 09:43:14,INR,17/12/2026,Paciente Teste 0127,2000127,79,Recife,900136,(81) 92771-9542
+08/12/2026 10:18:40,Tomografia de abdome,30/11/2026,Paciente Teste 0189,2000189,60,Arcoverde,900205,(87) 98563-2155
+08/12/2026 10:24:46,Hemograma completo,13/12/2026,Paciente Teste 0101,2000101,29,Jaboatão dos Guararapes,900109,(81) 98427-2848
+08/12/2026 13:02:01,Mamografia,,Paciente Teste 0154,2000154,150,Caruaru,900166,(81) 91197-4761
+08/12/2026 13:27:44,Hemograma completo,15/01/2027,Paciente Teste 0039,2000039,55,Igarassu,900040,(81) 91552-7787
+08/12/2026 13:40:49,INR,09/12/2026,Paciente Teste 0216,2000216,81,Petrolina,900235,sem telefone
+08/12/2026 14:46:46,Hemograma completo,11/01/2027,Paciente Teste 0083,2000083,69,Recife,900087,(81) 91357-1439
+08/12/2026 16:33:51,Espirometria,02/01/2027,Paciente Teste 0170,2000170,21,Caruaru,900184,(81) 93726-4088
+08/12/2026 16:46:25,Tomografia de abdome,07/12/2026,Paciente Teste 0150,2000150,28,Recife,900162,(81) 93194-5667
+08/12/2026 17:05:32,Ultrassom obstétrico,18/01/2027,Paciente Teste 0268,2000268,42,Gravatá,900294,(81) 96799-3414
+08/12/2026 17:28:33,Hemograma completo,19/12/2026,Paciente Teste 0032,2000032,49,Garanhuns,900033,(87) 91844-7256
+09/12/2026 07:43:09,Hemograma completo,,Paciente Teste 0161,2000161,18,Recife,900174,(81) 98805-8147
+09/12/2026 08:09:06,BERA,25/12/2026,Paciente Teste 0173,2000173,25,Recife,900188,(81) 94511-2901
+09/12/2026 09:18:29,Hemograma completo,08/01/2027,Paciente Teste 0124,2000124,150,Recife,900133,(81) 97004-6804
+09/12/2026 09:55:39,Hemograma completo,19/12/2026,Paciente Teste 0192,2000192,54,Recife,900208,(81) 94722-3054
+09/12/2026 10:19:09,Ultrassom obstétrico,,Paciente Teste 0196,2000196,43,Caruaru,900212,(81) 93973-4444
+09/12/2026 11:27:47,Ressonância de crânio,09/02/2027,Paciente Teste 0122,2000122,37,Salgueiro,900130,(87) 92541-7343
+09/12/2026 12:03:05,Mapeamento de retina,29/01/2027,Paciente Teste 0166,2000166,63,Serra Talhada,900180,(87) 91884-2673
+09/12/2026 12:14:49,BERA,,Paciente Teste 0184,2000184,34,Olinda,900200,(81) 98840-4191
+09/12/2026 13:52:18,Ultrassom de tireoide,14/12/2026,Paciente Teste 0151,2000151,7,Jaboatão dos Guararapes,900163,(81) 97191-1787
+09/12/2026 14:27:47,Ressonância de crânio,,Paciente Teste 0122,2000122,37,Salgueiro,900131,(87) 92541-7343
+09/12/2026 15:38:36,Densitometria óssea,12/12/2026,Paciente Teste 0269,2000269,75,Recife,900295,(81) 95521-2685
+09/12/2026 15:40:34,Mapeamento de retina,30/12/2026,Paciente Teste 0107,2000107,45,Vitória de Santo Antão,900115,(81) 93878-1792
+09/12/2026 15:57:38,Espirometria com broncodilatador,28/11/2026,Paciente Teste 0098,2000098,28,Garanhuns,900106,(87) 91214-9700
+09/12/2026 16:09:06,BERA,,Paciente Teste 0173,2000173,25,Recife,900188,(81) 94511-2901
+09/12/2026 16:27:05,Colonoscopia,,Paciente Teste 0015,2000015,40,Cabo de Santo Agostinho,900016,(81) 98754-9911
+09/12/2026 16:31:46,Ressonância de crânio,13/12/2026,Paciente Teste 0057,2000057,51,Caruaru,900059,(81) 96030-7098
+09/12/2026 16:31:46,Mapeamento de retina,08/01/2027,Paciente Teste 0057,2000057,51,Caruaru,900060,(81) 96030-7098
+09/12/2026 17:12:03,Cintilografia miocárdica,20/12/2026,Paciente Teste 0063,2000063,69,Camaragibe,900066,(81) 94684-4492
+09/12/2026 20:55:39,Hemograma completo,15/01/2027,Paciente Teste 0192,2000192,54,Recife,900208,(81) 94722-3054
+10/12/2026 06:19:09,Ultrassom obstétrico,,Paciente Teste 0196,2000196,43,Caruaru,900212,(81) 93973-4444
+10/12/2026 07:14:49,BERA,25/12/2026,Paciente Teste 0184,2000184,34,Olinda,900200,(81) 98840-4191
+10/12/2026 07:19:09,Ultrassom obstétrico,16/12/2026,Paciente Teste 0196,2000196,43,Caruaru,900212,(81) 93973-4444
+10/12/2026 09:57:38,Espirometria com broncodilatador,13/12/2026,Paciente Teste 0098,2000098,28,Garanhuns,900106,(87) 91214-9700
+10/12/2026 13:57:38,Espirometria com broncodilatador,12/12/2026,Paciente Teste 0098,2000098,28,Garanhuns,900106,(87) 91214-9700
