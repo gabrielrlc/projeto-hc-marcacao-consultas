@@ -146,6 +146,13 @@ python scripts/gerar_dados_teste.py
 ```
 A cópia fixa do CSV original, usada nos testes, fica em `tests/fixtures/`.
 
+A importação só cria itens "Na fila". Para ter exemplos dos demais status (aguardando 24h, prazo
+vencido, confirmado, sem resposta, cancelado), com a API no ar:
+```bash
+python scripts/popular_fila_demo.py --importar --db data/app.db
+```
+O script usa a própria API (transições válidas e auditoria). O `--db` só serve para criar prazos de 24h vencidos.
+
 ---
 
 ## 🚀 Opções de Deploy em Servidores e VMs
