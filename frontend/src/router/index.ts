@@ -1,66 +1,46 @@
 import { createRouter, createWebHistory, NavigationGuardNext } from 'vue-router';
 import { useAuthStore } from '../stores/auth';
-import Home from '../views/Home.vue';
-import Login from '../views/Login.vue';
-import Configuracoes from '../views/Configuracoes.vue';
-import Exemplos from '../views/Exemplos.vue';
-import Pacientes from '../views/Pacientes.vue';
-import FilaExames from '../views/FilaExames.vue';
-import ImportacaoForms from '../views/ImportacaoForms.vue';
-import RegrasConfiguracao from '../views/RegrasConfiguracao.vue';
-import DashboardKpis from '../views/DashboardKpis.vue';
 
 const routes = [
   {
     path: '/',
     name: 'Início',
-    component: Home,
+    component: () => import('../views/Home.vue'),
   },
   {
     path: '/login',
     name: 'Login',
-    component: Login,
+    component: () => import('../views/Login.vue'),
     meta: { layout: 'LoginLayout' },
   },
   {
     path: '/fila',
     name: 'Fila de Exames',
-    component: FilaExames,
+    component: () => import('../views/FilaExames.vue'),
     meta: { requiresAuth: true },
   },
   {
     path: '/importacao',
     name: 'Importação Forms',
-    component: ImportacaoForms,
+    component: () => import('../views/ImportacaoForms.vue'),
     meta: { requiresAuth: true },
   },
   {
     path: '/regras',
     name: 'Regras de Triagem',
-    component: RegrasConfiguracao,
+    component: () => import('../views/RegrasConfiguracao.vue'),
     meta: { requiresAuth: true },
   },
   {
     path: '/dashboard',
     name: 'Dashboard de KPIs',
-    component: DashboardKpis,
-    meta: { requiresAuth: true },
-  },
-  {
-    path: '/componentes',
-    name: 'Componentes',
-    component: Exemplos,
-  },
-  {
-    path: '/exemplo',
-    name: 'Exemplo',
-    component: Pacientes,
+    component: () => import('../views/DashboardKpis.vue'),
     meta: { requiresAuth: true },
   },
   {
     path: '/configuracoes',
     name: 'Configuracoes',
-    component: Configuracoes,
+    component: () => import('../views/Configuracoes.vue'),
     meta: { requiresAuth: true },
   },
 ];
