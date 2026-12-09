@@ -3,7 +3,7 @@ import jwt
 from ldap3 import Server, Connection, ALL, SUBTREE, SIMPLE
 import re
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from abc import ABC, abstractmethod
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
@@ -21,6 +21,10 @@ JWT_SECRET = os.getenv("JWT_SECRET", "super-secret-key-change-in-production")
 JWT_EXP_HOURS = int(os.getenv("JWT_EXP_HOURS", 24))
 REFRESH_TOKEN_EXP_DAYS = int(os.getenv("REFRESH_TOKEN_EXP_DAYS", 30))
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/login")
+
+def _agora_utc() -> datetime:
+    """Instante atual em UTC sem fuso (formato de armazenamento do SQLite local)."""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 # --- Interface e Implementações de Provedor de Autenticação ---
 
@@ -291,7 +295,7 @@ class AuthHandler:
             to_encode['sub'] = to_encode['username']
         
         # Use o tempo Unix (timestamp) para garantir serialização JSON
-        expire = datetime.utcnow() + (expires_delta or timedelta(hours=JWT_EXP_HOURS))
+        expire = _agora_utc() + (expires_delta or timedelta(hours=JWT_EXP_HOURS))
         to_encode.update({"exp": int(expire.timestamp())})
         
         if not JWT_SECRET:
@@ -300,7 +304,7 @@ class AuthHandler:
 
     async def create_refresh_token(self, user_id: str, groups: list, db: AsyncSession) -> str:
         refresh_token_string = secrets.token_urlsafe(64)
-        expires_at = datetime.utcnow() + timedelta(days=REFRESH_TOKEN_EXP_DAYS)
+        expires_at = _agora_utc() + timedelta(days=REFRESH_TOKEN_EXP_DAYS)
         new_refresh_token = RefreshToken(user_id=user_id, token=refresh_token_string, groups=groups, expires_at=expires_at)
         db.add(new_refresh_token)
         await db.commit()
@@ -310,7 +314,7 @@ class AuthHandler:
         stmt = select(RefreshToken).where(RefreshToken.token == refresh_token)
         result = await db.execute(stmt)
         token_obj = result.scalar_one_or_none()
-        if not token_obj or token_obj.expires_at < datetime.utcnow():
+        if not token_obj or token_obj.expires_at < _agora_utc():
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired refresh token")
         return token_obj
 
