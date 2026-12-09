@@ -51,26 +51,26 @@ As definições detalhadas estão distribuídas nos seguintes documentos:
 ## 4. Task Breakdown (Plano Incremental e Divisão por Integrante)
 
 ### Fase 1: Fundação, Dados e Provider AGHU — **Komata** *(Início Imediato)*
-- [ ] `[TASK-001]` **(Komata)** Incorporar `consulta_aghu_exames.sql` (e queries auxiliares por solicitação/prontuário) em `src/providers/sql/exames/` e o CSV oficial do Drive em `data/exames_aghu_mock.csv`.
-- [ ] `[TASK-002]` **(Komata)** Criar `ExameProviderInterface` e `ExameCsvProvider` (normalizando aspas duplas do CSV oficial, alias `data_solicitao` e `prontuario` anulável).
-- [ ] `[TASK-003]` **(Komata)** Criar `ExamePostgresProvider`, registrar a fábrica `get_exame_provider(STRATEGY)` em `src/dependencies.py` e criar testes `pytest` do Provider CSV.
-- [ ] `[TASK-004]` **(Komata)** Criar models SQLAlchemy (`ImportacaoForms`, `AcompanhamentoFila`, `RegraPrioridade`, `RegraExame`, `IncompatibilidadeExame`) em `src/models/` com suporte a soft delete (`deleted_at`).
-- [ ] `[TASK-005]` **(Komata)** Criar migração Alembic para as novas tabelas e script de seed inicial (pesos padrão, regras de espirometria/INR/mamografia e incompatibilidades iniciais).
+- [x] `[TASK-001]` **(Komata)** Incorporar `consulta_aghu_exames.sql` (e queries auxiliares por solicitação/prontuário) em `src/providers/sql/exames/` e o CSV oficial do Drive em `data/exames_aghu_mock.csv`.
+- [x] `[TASK-002]` **(Komata)** Criar `ExameProviderInterface` e `ExameCsvProvider` (normalizando aspas duplas do CSV oficial, alias `data_solicitao` e `prontuario` anulável).
+- [x] `[TASK-003]` **(Komata)** Criar `ExamePostgresProvider`, registrar a fábrica `get_exame_provider(STRATEGY)` em `src/dependencies.py` e criar testes `pytest` do Provider CSV.
+- [x] `[TASK-004]` **(Komata)** Criar models SQLAlchemy (`ImportacaoForms`, `AcompanhamentoFila`, `RegraPrioridade`, `RegraExame`, `IncompatibilidadeExame`) em `src/models/` com suporte a soft delete (`deleted_at`).
+- [x] `[TASK-005]` **(Komata)** Criar migração Alembic para as novas tabelas e script de seed inicial (pesos padrão, regras de espirometria/INR/mamografia e incompatibilidades iniciais).
 
 ### Fase 2: Regras de Negócio e API REST (Backend FastAPI)
-- [ ] `[TASK-006]` **(Eduardo)** Implementar CRUD configurável de Pesos, Regras de Exames e Incompatibilidades (`src/controllers/regras_controller.py` e `src/routers/regras.py`, RBAC `GESTOR_CENTRAL`/`ADMINISTRADOR`, soft delete, auditoria `CONFIGURACAO` e testes `pytest`).
-- [ ] `[TASK-007]` **(Eduardo)** Implementar importação e higienização `Forms × AGHU` (`POST /api/importacoes/forms`, `GET /api/importacoes`, detectando código inválido, exame divergente e duplicidades + testes `pytest`).
-- [ ] `[TASK-008]` **(Gabriel)** Implementar motor determinístico de priorização clínica (score + justificativa explicável lendo `regras_prioridade`) e filtro geográfico operacional (Capital/RMR/Interior/TFD) + testes `pytest`.
-- [ ] `[TASK-009]` **(Gabriel)** Implementar detector de conflitos, preparo e janelas de retorno (cruzamento de exames do mesmo prontuário contra `incompatibilidades_exames` e `regras_exames`: colonoscopia × sangue, ressonância × oftalmo, espirometria ≤ 10d, INR ≤ 72h, jejum/diabético) + testes `pytest`.
-- [ ] `[TASK-010]` **(Gabriel)** Implementar endpoints `/api/exames/*` (`GET /fila`, `GET /fila/{id}`, busca ativa por prontuário `GET /aghu/buscar`, `PATCH /vincular-solicitacao` e controle de confirmação 24h `PATCH /fila/{id}/status` com `audit_logs`) + testes `pytest`.
+- [x] `[TASK-006]` **(Eduardo)** Implementar CRUD configurável de Pesos, Regras de Exames e Incompatibilidades (`src/controllers/regras_controller.py` e `src/routers/regras.py`, RBAC `GESTOR_CENTRAL`/`ADMINISTRADOR`, soft delete, auditoria `CONFIGURACAO` e testes `pytest`).
+- [x] `[TASK-007]` **(Eduardo)** Implementar importação e higienização `Forms × AGHU` (`POST /api/importacoes/forms`, `GET /api/importacoes`, detectando código inválido, exame divergente e duplicidades + testes `pytest`).
+- [x] `[TASK-008]` **(Gabriel)** Implementar motor determinístico de priorização clínica (score + justificativa explicável lendo `regras_prioridade`) e filtro geográfico operacional (Capital/RMR/Interior/TFD) + testes `pytest`.
+- [x] `[TASK-009]` **(Gabriel)** Implementar detector de conflitos, preparo e janelas de retorno (cruzamento de exames do mesmo prontuário contra `incompatibilidades_exames` e `regras_exames`: colonoscopia × sangue, ressonância × oftalmo, espirometria ≤ 10d, INR ≤ 72h, jejum/diabético) + testes `pytest`.
+- [x] `[TASK-010]` **(Gabriel)** Implementar endpoints `/api/exames/*` (`GET /fila`, `GET /fila/{id}`, busca ativa por prontuário `GET /aghu/buscar`, `PATCH /vincular-solicitacao` e controle de confirmação 24h `PATCH /fila/{id}/status` com `audit_logs`) + testes `pytest`.
 - [x] `[TASK-011]` **(Arthur)** Implementar endpoints `GET /api/dashboard/kpis` e `GET /api/admin/audit-logs` + testes `pytest`.
 
 ### Fase 3: Interface Web (Frontend Vue 3 + Pinia + Tailwind)
-- [ ] `[TASK-012]` **(Pedro)** Criar tipos TypeScript (`frontend/src/types/exames.ts`) e stores Pinia (`exames.ts`, `regras.ts`, `dashboard.ts`).
-- [ ] `[TASK-013]` **(Pedro)** Implementar tela principal `FilaExames.vue` (fila priorizada com motivo do score, badges de alertas/24h, filtro geográfico de urgência, busca ativa por prontuário e modal de atualização de status).
-- [ ] `[TASK-014]` **(Murilo)** Implementar `ImportacaoForms.vue` (upload CSV/XLSX + relatório de higienização/duplicidades/divergências e histórico).
-- [ ] `[TASK-015]` **(Murilo)** Implementar `RegrasConfiguracao.vue` (3 abas editáveis: Pesos de Prioridade, Regras por Exame e Matriz de Incompatibilidades).
-- [ ] `[TASK-016]` **(Arthur)** Implementar `DashboardKpis.vue` e atualizar navegação no `DefaultLayout.vue` + rotas em `frontend/src/router/index.ts`.
+- [x] `[TASK-012]` **(Pedro)** Criar tipos TypeScript (`frontend/src/types/exames.ts`) e stores Pinia (`exames.ts`, `regras.ts`, `dashboard.ts`).
+- [x] `[TASK-013]` **(Pedro)** Implementar tela principal `FilaExames.vue` (fila priorizada com motivo do score, badges de alertas/24h, filtro geográfico de urgência, busca ativa por prontuário e modal de atualização de status).
+- [x] `[TASK-014]` **(Murilo)** Implementar `ImportacaoForms.vue` (upload CSV/XLSX + relatório de higienização/duplicidades/divergências e histórico).
+- [x] `[TASK-015]` **(Murilo)** Implementar `RegrasConfiguracao.vue` (3 abas editáveis: Pesos de Prioridade, Regras por Exame e Matriz de Incompatibilidades).
+- [x] `[TASK-016]` **(Arthur)** Implementar `DashboardKpis.vue` e atualizar navegação no `DefaultLayout.vue` + rotas em `frontend/src/router/index.ts`.
 
 ### Fase 4: Conformidade, Build e Preparação para Deploy (09/12)
 - [ ] `[TASK-017]` **(Eduardo)** Executar suíte `pytest` completa, validar conformidade de 100% nos 11 pilares SETISD (`audit_framework.py`), build do frontend (`npm run build`), validação ponta a ponta em `./dev.sh` / `compose.yaml` e preparar tag `v1.0.0`.

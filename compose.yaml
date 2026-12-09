@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: framework-setisd-app
+    container_name: marcacao-exames-app
     env_file:
       - .env
     ports:

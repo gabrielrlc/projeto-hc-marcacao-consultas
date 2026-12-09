@@ -82,5 +82,12 @@ echo -e "🔗 ${BLUE}Local:${NC}      http://localhost:$PORT"
 echo -e "🌐 ${BLUE}Rede:${NC}       http://$LOCAL_IP:$PORT"
 echo -e "${BLUE}==================================================${NC}\n"
 
+# Banco local: migrações e regras iniciais (idempotentes)
+if uv run alembic upgrade head; then
+    uv run python -m src.resources.seed_exames || echo -e "${YELLOW}⚠️  Seed das regras iniciais não executado.${NC}"
+else
+    echo -e "${YELLOW}⚠️  Migrações não aplicadas. Se data/app.db foi criado sem o Alembic, apague-o e rode de novo.${NC}"
+fi
+
 # Executa em foreground
 uv run uvicorn src.main:app --host $IP --port $PORT --reload

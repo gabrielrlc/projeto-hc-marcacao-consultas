@@ -22,7 +22,7 @@
       class="bg-paper-sidebar text-gray-100 pt-7 pb-2 px-2 absolute inset-y-0 left-0 transform md:relative md:translate-x-0 transition-all duration-300 ease-in-out z-20 h-full shrink-0 flex flex-col justify-between overflow-y-auto"
     >
       <div>
-        <!-- Clique em "Nome do Sistema" recolhe/expande a barra lateral -->
+        <!-- Clique no nome do sistema recolhe/expande a barra lateral -->
         <div
           @click="toggleSidebar"
           title="Clique para recolher / expandir o menu"
@@ -120,30 +120,6 @@
             </router-link>
           </template>
 
-          <div class="px-2 py-1.5">
-            <div class="border-t border-white/10"></div>
-          </div>
-
-          <router-link
-            to="/componentes"
-            :title="isCollapsed ? 'Componentes' : ''"
-            :class="[isCollapsed ? 'justify-center px-2' : 'px-4']"
-            class="flex items-center space-x-3 py-2 rounded text-sm text-gray-300 transition duration-200 hover:bg-paper-active-link hover:text-white"
-          >
-            <CubeIcon class="h-5 w-5 shrink-0" />
-            <span v-if="!isCollapsed" class="truncate">Componentes</span>
-          </router-link>
-
-          <router-link
-            v-if="authStore.isAuthenticated"
-            to="/exemplo"
-            :title="isCollapsed ? 'Pacientes (Ref)' : ''"
-            :class="[isCollapsed ? 'justify-center px-2' : 'px-4']"
-            class="flex items-center space-x-3 py-2 rounded text-sm text-gray-300 transition duration-200 hover:bg-paper-active-link hover:text-white"
-          >
-            <DocumentTextIcon class="h-5 w-5 shrink-0" />
-            <span v-if="!isCollapsed" class="truncate">Pacientes (Ref)</span>
-          </router-link>
         </nav>
       </div>
 
@@ -195,8 +171,6 @@ import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import {
   HomeIcon,
-  CubeIcon,
-  DocumentTextIcon,
   Cog6ToothIcon,
   CubeTransparentIcon,
   Bars3Icon,

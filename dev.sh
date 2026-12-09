@@ -28,7 +28,7 @@ pkill -f "uvicorn src.main:app" || true
 pkill -f "vite" || true
 
 # 1. Verificação das ferramentas necessárias
-echo -e "${YELLOW}[1/4] Verificando ferramentas...${NC}"
+echo -e "${YELLOW}[1/5] Verificando ferramentas...${NC}"
 tools=("node" "python3" "uv" "npm")
 for tool in "${tools[@]}"; do
     if ! command -v "$tool" &> /dev/null; then
@@ -38,16 +38,24 @@ for tool in "${tools[@]}"; do
 done
 
 # 2. Sincronizando Backend
-echo -e "\n${YELLOW}[2/4] Sincronizando Backend (Python)...${NC}"
+echo -e "\n${YELLOW}[2/5] Sincronizando Backend (Python)...${NC}"
 uv sync
 
 # 3. Sincronizando Frontend
-echo -e "\n${YELLOW}[3/4] Sincronizando Frontend (Node)...${NC}"
+echo -e "\n${YELLOW}[3/5] Sincronizando Frontend (Node)...${NC}"
 cd frontend
 npm install
 cd ..
 
-# 4. Iniciando servidores
+# 4. Banco local: migrações (Alembic) e regras iniciais
+echo -e "\n${YELLOW}[4/5] Preparando banco local (migrações + regras iniciais)...${NC}"
+if uv run alembic upgrade head; then
+    uv run python -m src.resources.seed_exames || echo -e "${YELLOW}⚠️  Seed das regras iniciais não executado.${NC}"
+else
+    echo -e "${YELLOW}⚠️  Migrações não aplicadas. Se data/app.db foi criado sem o Alembic, apague-o e rode ./dev.sh de novo.${NC}"
+fi
+
+# 5. Iniciando servidores
 echo -e "\n${BLUE}==================================================${NC}"
 echo -e "${GREEN}🚀 Iniciando servidores em paralelo...${NC}"
 echo -e "📡 Backend: http://127.0.0.1:8000"
