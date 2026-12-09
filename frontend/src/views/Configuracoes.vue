@@ -11,7 +11,7 @@
 
       <div v-if="authStore.isAdmin" class="space-y-6">
         <p class="text-gray-600 leading-relaxed">
-          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) do **Framework-SETISD-HC-UFPE**.
+          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) da Triagem de Exames.
         </p>
 
         <!-- 1. Perfil do Usuário Logado -->
