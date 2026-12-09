@@ -50,7 +50,7 @@ from .version import VERSION, APP_NAME
 
 app = FastAPI(
     title=APP_NAME,
-    description="Framework Monolítico Padrão (API REST FastAPI + Vue 3 SPA) para desenvolvimento de sistemas no HC-UFPE.",
+    description="Triagem de Exames da Central de Marcação do HC-UFPE: importação do Forms, higienização contra o AGHU, fila priorizada e indicadores (API REST FastAPI + Vue 3 SPA).",
     version=VERSION,
     swagger_ui_parameters={"persistAuthorization": True},
     lifespan=lifespan,
