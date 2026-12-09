@@ -153,6 +153,9 @@ Type=simple
 # Substitua 'ebserh' pelo usuário da sua VM (ex: ebserh, ubuntu, etc.)
 User=ebserh
 WorkingDirectory=/var/app/meu-sistema
+# Migrações e regras iniciais (idempotentes) antes de cada start
+ExecStartPre=/var/app/meu-sistema/.venv/bin/alembic upgrade head
+ExecStartPre=/var/app/meu-sistema/.venv/bin/python -m src.resources.seed_exames
 ExecStart=/var/app/meu-sistema/.venv/bin/uvicorn src.main:app --host 0.0.0.0 --port 8000 --workers 4
 Restart=always
 RestartSec=5

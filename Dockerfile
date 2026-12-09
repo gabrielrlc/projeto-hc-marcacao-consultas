@@ -45,4 +45,6 @@ COPY --from=frontend-build /app/src/static/dist ./src/static/dist
 
 EXPOSE 8000
 
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Aplica as migrações e as regras iniciais (idempotentes) antes de subir a API.
+# Se o banco já existir sem controle do Alembic, segue em frente e avisa no log.
+CMD ["sh", "-c", "alembic upgrade head || echo 'AVISO: migracoes nao aplicadas (veja o README)'; python -m src.resources.seed_exames || echo 'AVISO: seed das regras iniciais nao executado'; exec uvicorn src.main:app --host 0.0.0.0 --port 8000"]

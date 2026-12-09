@@ -103,17 +103,31 @@ Framework-SETISD-HC-UFPE/
 ### 1. Configuração do Ambiente
 ```bash
 # Clone o repositório
-git clone https://github.com/HCUFPE/Framework-SETISD-HC-UFPE.git
-cd Framework-SETISD-HC-UFPE
+git clone https://github.com/gabrielrlc/projeto-hc-marcacao-consultas.git
+cd projeto-hc-marcacao-consultas
 
 # Copie o arquivo de exemplo de ambiente
 cp .env.example .env
 ```
 
 ### 2. Executar em Modo Desenvolvimento (Hot Reload)
-Executa o Backend (`http://localhost:8000`) e o Frontend Vite (`http://localhost:5173`) em paralelo:
+Executa o Backend (`http://localhost:8000`) e o Frontend Vite (`http://localhost:5173`) em paralelo.
+O `dev.sh` também aplica as migrações do banco local (`alembic upgrade head`) e carrega as regras
+iniciais (pesos de prioridade, regras de exame e incompatibilidades) antes de subir os servidores:
 ```bash
 ./dev.sh
+```
+Em desenvolvimento o login usa o modo simulado (sem AD): usuário `admin`, senha `admin`.
+
+> **Banco local (`data/app.db`):** sempre crie as tabelas com o Alembic. Se o banco já existir sem
+> controle de versão do Alembic (criado antes das migrações), o `dev.sh` avisa; apague `data/app.db`
+> e rode o `./dev.sh` de novo. Evite `alembic stamp head` em banco que não esteja completo: ele só
+> marca o banco como atualizado e pula as migrações pendentes.
+
+Para rodar manualmente:
+```bash
+uv run alembic upgrade head                  # cria/atualiza as tabelas
+uv run python -m src.resources.seed_exames   # regras iniciais (idempotente)
 ```
 
 ### 3. Rodar a Suíte de Testes Automatizados
