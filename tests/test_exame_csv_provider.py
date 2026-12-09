@@ -40,8 +40,8 @@ def test_exame_csv_provider_missing_file_raises_runtime_error(tmp_path: Path) ->
 
 @pytest.mark.asyncio
 async def test_listar_exames_mock_csv_completo() -> None:
-    """Valida a leitura completa do CSV oficial mockado do AGHU."""
-    provider = ExameCsvProvider()
+    """Valida a leitura completa do CSV oficial do AGHU (fixture fixa de 24 linhas)."""
+    provider = ExameCsvProvider(csv_path="tests/fixtures/exames_aghu_oficial_24.csv")
     exames = await provider.listar_exames()
 
     assert len(exames) == 24
@@ -263,3 +263,14 @@ async def test_custom_csv_prontuario_espacos_bom_colunas_extras_e_vazio(
     assert await provider_vazio.listar_exames() == []
     assert await provider_vazio.buscar_por_solicitacao("930001") == []
     assert await provider_vazio.buscar_por_prontuario("123456") == []
+
+
+@pytest.mark.asyncio
+async def test_mock_ampliado_preserva_originais_e_tem_volume() -> None:
+    """O mock de desenvolvimento (scripts/gerar_dados_teste.py) contém o CSV oficial e mais casos."""
+    ampliado = await ExameCsvProvider().listar_exames()
+    originais = await ExameCsvProvider(csv_path="tests/fixtures/exames_aghu_oficial_24.csv").listar_exames()
+
+    assert len(ampliado) > 300
+    codigos_ampliado = {(r["codigo_solicitacao"], r["codigo_exame"]) for r in ampliado}
+    assert {(r["codigo_solicitacao"], r["codigo_exame"]) for r in originais} <= codigos_ampliado

@@ -135,6 +135,24 @@ uv run python -m src.resources.seed_exames   # regras iniciais (idempotente)
 uv run pytest
 ```
 
+### 4. Dados de Teste (100% fictícios)
+O AGHU simulado (`data/exames_aghu_mock.csv`) e a planilha de exemplo do Forms
+(`frontend/public/modelo_planilha_forms.csv`) são gerados por script, com cerca de 300
+solicitações que cobrem os casos da triagem: duplicidades, exame divergente, solicitação
+inexistente, prontuário errado, conflitos entre exames, retornos próximos/vencidos e vários
+municípios. As linhas originais são preservadas e a saída é sempre a mesma (semente fixa).
+```bash
+python scripts/gerar_dados_teste.py
+```
+A cópia fixa do CSV original, usada nos testes, fica em `tests/fixtures/`.
+
+A importação só cria itens "Na fila". Para ter exemplos dos demais status (aguardando 24h, prazo
+vencido, confirmado, sem resposta, cancelado), com a API no ar:
+```bash
+python scripts/popular_fila_demo.py --importar --db data/app.db
+```
+O script usa a própria API (transições válidas e auditoria). O `--db` só serve para criar prazos de 24h vencidos.
+
 ---
 
 ## 🚀 Opções de Deploy em Servidores e VMs
