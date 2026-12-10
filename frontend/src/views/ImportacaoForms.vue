@@ -4,36 +4,36 @@
     <Card>
       <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-lg font-semibold text-gray-800">Importar planilha do Google Forms</h2>
-          <p class="text-sm text-paper-text">
+          <h2 class="text-lg font-semibold text-[#465870]">Importar planilha do Google Forms</h2>
+          <p class="text-sm text-slate-600">
             Envie a exportação da planilha (.csv ou .xlsx). Cada resposta é cruzada com o AGHU para detectar
             código inválido, exame divergente, duplicidade e exame já realizado. A planilha não é alterada.
           </p>
         </div>
-        <a href="/modelo_planilha_forms.csv" download class="text-sm font-semibold text-paper-primary hover:underline">
+        <a href="/modelo_planilha_forms.csv" download class="text-sm font-semibold text-[#5A6F8C] hover:text-[#465870] hover:underline transition-colors duration-[150ms]">
           Baixar planilha de exemplo
         </a>
       </div>
 
       <div
-        :class="arrastando ? 'border-paper-primary bg-blue-50' : 'border-gray-300 bg-gray-50'"
-        class="flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors"
+        :class="arrastando ? 'border-[#7389A6] bg-[#9EB1C9]/15' : 'border-[#9EB1C9]/50 bg-[#9EB1C9]/6 hover:border-[#7389A6]/70'"
+        class="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-[border-color,background-color] duration-[150ms] ease-[var(--ease-smooth-out)]"
         @dragover.prevent="arrastando = true"
         @dragleave.prevent="arrastando = false"
         @drop.prevent="aoSoltarArquivo"
       >
-        <ArrowUpTrayIcon class="h-10 w-10 text-gray-400" />
-        <p class="text-sm text-gray-700">
+        <ArrowUpTrayIcon class="h-10 w-10 text-[#7389A6]" />
+        <p class="text-sm text-slate-700">
           Arraste a planilha aqui ou
-          <button type="button" class="font-semibold text-paper-primary hover:underline" @click="abrirSeletor">
+          <button type="button" class="font-semibold text-[#5A6F8C] hover:text-[#465870] hover:underline transition-colors duration-[150ms] cursor-pointer" @click="abrirSeletor">
             selecione um arquivo
           </button>
         </p>
-        <p class="text-xs text-gray-500">Formatos aceitos: .csv e .xlsx</p>
+        <p class="text-xs text-slate-500">Formatos aceitos: .csv e .xlsx</p>
         <input ref="inputArquivo" type="file" accept=".csv,.xlsx" class="hidden" @change="aoSelecionarArquivo">
       </div>
 
-      <div v-if="arquivo" class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-gray-50 px-4 py-3">
+      <div v-if="arquivo" class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#9EB1C9]/35 bg-[#9EB1C9]/10 px-4 py-3">
         <div class="flex items-center gap-2 text-sm text-gray-700">
           <DocumentTextIcon class="h-5 w-5 text-gray-500" />
           <span class="font-medium">{{ arquivo.name }}</span>
@@ -82,8 +82,8 @@
         </div>
       </div>
 
-      <details class="mb-4 rounded-md bg-gray-50 px-4 py-3 text-sm text-gray-700">
-        <summary class="cursor-pointer font-semibold">
+      <details class="mb-4 rounded-lg border border-[#9EB1C9]/30 bg-[#9EB1C9]/8 px-4 py-3 text-sm text-slate-700">
+        <summary class="cursor-pointer font-semibold text-[#465870]">
           Colunas da planilha ({{ Object.keys(relatorio.colunasReconhecidas).length }} reconhecidas,
           {{ relatorio.colunasIgnoradas.length }} ignoradas)
         </summary>
@@ -92,7 +92,7 @@
             <span class="font-medium">{{ ROTULO_CAMPO[campo] ?? campo }}</span> ← “{{ coluna }}”
           </li>
         </ul>
-        <p v-if="relatorio.colunasIgnoradas.length" class="mt-2 text-gray-500">
+        <p v-if="relatorio.colunasIgnoradas.length" class="mt-2 text-slate-500">
           Ignoradas: {{ relatorio.colunasIgnoradas.join(', ') }}
         </p>
       </details>
@@ -104,8 +104,8 @@
           type="button"
           role="tab"
           :aria-selected="filtroStatus === aba.valor"
-          :class="filtroStatus === aba.valor ? 'bg-paper-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
-          class="rounded-full px-3 py-1 text-sm font-semibold transition-colors"
+          :class="filtroStatus === aba.valor ? 'bg-hc-gradient-primary text-white shadow-xs' : 'bg-[#9EB1C9]/16 text-[#465870] hover:bg-[#9EB1C9]/28'"
+          class="rounded-full px-3.5 py-1.5 text-sm font-semibold transition-[background,background-color,color,box-shadow] duration-[150ms] ease-[var(--ease-smooth-out)] cursor-pointer"
           @click="filtroStatus = aba.valor"
         >
           {{ aba.rotulo }} ({{ contagemAba(aba.valor) }})
@@ -138,7 +138,7 @@
           <p>{{ item.municipio ?? 'Não informado' }}</p>
           <p class="text-xs text-gray-500">
             {{ ROTULO_REGIAO[item.regiaoGeografica as RegiaoGeografica] ?? item.regiaoGeografica }}
-            <span v-if="item.utilizaTfd" class="ml-1 rounded bg-indigo-100 px-1.5 py-0.5 font-semibold text-indigo-800">TFD</span>
+            <span v-if="item.utilizaTfd" class="ml-1 rounded bg-[#9EB1C9]/25 px-1.5 py-0.5 font-semibold text-[#465870] border border-[#7389A6]/35">TFD</span>
           </p>
         </template>
         <template #cell-retorno="{ item }">

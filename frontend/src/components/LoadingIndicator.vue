@@ -1,7 +1,9 @@
 <template>
-  <div v-if="isLoading" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
-    <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-white"></div>
-  </div>
+  <Transition name="hc-backdrop">
+    <div v-if="isLoading" class="fixed inset-0 bg-[#465870]/45 backdrop-blur-[2px] z-50 flex items-center justify-center">
+      <div class="animate-spin rounded-full h-14 w-14 border-4 border-[#9EB1C9]/45 border-t-white"></div>
+    </div>
+  </Transition>
 </template>
 
 <script setup lang="ts">

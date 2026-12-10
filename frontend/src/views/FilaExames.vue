@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-6">
     <div class="flex flex-wrap gap-4 text-sm">
-      <router-link class="font-medium text-blue-700 underline" to="/importacao">Importar planilha do Forms</router-link>
-      <router-link class="font-medium text-blue-700 underline" to="/dashboard">Ver indicadores</router-link>
+      <router-link class="font-medium text-[#5A6F8C] hover:text-[#465870] underline transition-colors duration-[150ms]" to="/importacao">Importar planilha do Forms</router-link>
+      <router-link class="font-medium text-[#5A6F8C] hover:text-[#465870] underline transition-colors duration-[150ms]" to="/dashboard">Ver indicadores</router-link>
       <button
         v-if="store.vencidos24h"
         type="button"
-        class="font-medium text-red-700 underline"
+        class="font-medium text-red-700 hover:text-red-800 underline transition-colors duration-[150ms] cursor-pointer"
         @click="verVencidos24h"
       >
         {{ store.vencidos24h }} prazo(s) de confirmação vencido(s)
@@ -54,12 +54,12 @@
           </select>
         </div>
         <div class="md:col-span-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <label class="inline-flex items-center gap-2 text-sm text-paper-text">
-            <input v-model="filtros.apenas_tfd" type="checkbox" class="h-4 w-4" @change="aplicarFiltros">
+          <label class="inline-flex items-center gap-2 text-sm text-paper-text cursor-pointer">
+            <input v-model="filtros.apenas_tfd" type="checkbox" class="h-4 w-4 accent-[#5A6F8C]" @change="aplicarFiltros">
             Apenas TFD
           </label>
-          <label class="inline-flex items-center gap-2 text-sm text-paper-text">
-            <input v-model="filtros.apenas_24h_vencidos" type="checkbox" class="h-4 w-4" @change="aplicarFiltros">
+          <label class="inline-flex items-center gap-2 text-sm text-paper-text cursor-pointer">
+            <input v-model="filtros.apenas_24h_vencidos" type="checkbox" class="h-4 w-4 accent-[#5A6F8C]" @change="aplicarFiltros">
             Apenas 24h vencidos
           </label>
           <div class="flex gap-2 md:ml-auto">
@@ -95,21 +95,21 @@
       <DataTable :headers="colunas" :items="linhas">
         <template #cell-prioridade="{ item }">
           <div class="flex flex-col items-center gap-1">
-            <span class="font-semibold text-gray-800">{{ item.posicao }}º</span>
+            <span class="font-semibold text-[#465870] tabular-nums">{{ item.posicao }}º</span>
             <span
               tabindex="0"
-              class="inline-block min-w-10 rounded-full bg-paper-primary px-2.5 py-1 text-center text-sm font-bold text-white cursor-help"
+              class="inline-block min-w-10 rounded-full bg-hc-gradient-primary px-2.5 py-1 text-center text-sm font-bold text-white tabular-nums shadow-xs cursor-help"
               :title="item.motivosPrioridade.join('\n') || 'Sem motivos informados'"
               :aria-label="`Score ${item.scorePrioridade}: ${item.motivosPrioridade.join('; ')}`"
             >{{ item.scorePrioridade }}</span>
           </div>
         </template>
         <template #cell-paciente="{ item }">
-          <p class="font-medium text-gray-800">{{ item.nomePaciente }}</p>
-          <p class="text-xs text-gray-500">Pront. {{ item.prontuario ?? '—' }} · Solic. {{ item.codigoSolicitacao }}</p>
-          <p class="text-xs text-gray-500">
+          <p class="font-medium text-slate-800">{{ item.nomePaciente }}</p>
+          <p class="text-xs text-slate-500">Pront. {{ item.prontuario ?? '—' }} · Solic. {{ item.codigoSolicitacao }}</p>
+          <p class="text-xs text-slate-500">
             {{ item.municipio ?? 'Município não informado' }} · {{ ROTULO_REGIAO[item.regiaoGeografica as RegiaoGeografica] }}
-            <span v-if="item.utilizaTfd" class="ml-1 rounded bg-indigo-100 px-1.5 py-0.5 font-semibold text-indigo-800">TFD</span>
+            <span v-if="item.utilizaTfd" class="ml-1 rounded bg-[#9EB1C9]/25 px-1.5 py-0.5 font-semibold text-[#465870] border border-[#7389A6]/35">TFD</span>
           </p>
         </template>
         <template #cell-exame="{ item }">
@@ -273,8 +273,8 @@
         <template v-else>
           <fieldset class="space-y-2">
             <legend class="form-label">Nova situação</legend>
-            <label v-for="opcao in opcoesStatus" :key="opcao" class="flex items-center gap-2">
-              <input v-model="formStatus.novo" type="radio" name="novoStatus" :value="opcao" class="h-4 w-4">
+            <label v-for="opcao in opcoesStatus" :key="opcao" class="flex items-center gap-2 cursor-pointer">
+              <input v-model="formStatus.novo" type="radio" name="novoStatus" :value="opcao" class="h-4 w-4 accent-[#5A6F8C]">
               {{ ROTULO_ACAO[opcao] }}
             </label>
           </fieldset>
@@ -283,8 +283,8 @@
               <label for="dataAgendada" class="form-label">Data e hora agendadas no AGHU *</label>
               <input id="dataAgendada" v-model="formStatus.dataAgendada" type="datetime-local" required class="form-control">
             </div>
-            <label class="flex items-center gap-2">
-              <input v-model="formStatus.preparoOrientado" type="checkbox" class="h-4 w-4">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input v-model="formStatus.preparoOrientado" type="checkbox" class="h-4 w-4 accent-[#5A6F8C]">
               Preparo orientado ao paciente
             </label>
           </template>

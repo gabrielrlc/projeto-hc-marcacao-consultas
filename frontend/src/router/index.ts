@@ -48,8 +48,8 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes,
-  linkActiveClass: 'bg-paper-active-link',
-  linkExactActiveClass: 'bg-paper-active-link',
+  linkActiveClass: 'hc-nav-active',
+  linkExactActiveClass: 'hc-nav-active',
 });
 
 router.beforeEach((to, _from, next: NavigationGuardNext) => {
@@ -61,6 +61,10 @@ router.beforeEach((to, _from, next: NavigationGuardNext) => {
   } else {
     next();
   }
+});
+
+router.afterEach((to) => {
+  document.title = to.name ? `${String(to.name)} | Fila HC` : 'Fila HC | HC-UFPE';
 });
 
 export default router;

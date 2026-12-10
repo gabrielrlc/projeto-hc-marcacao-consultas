@@ -2,44 +2,46 @@
   <teleport to="body">
     <!-- Overlay com Blur -->
     <transition name="fade">
-      <div 
-        v-if="show" 
-        class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm z-40 transition-opacity" 
+      <div
+        v-if="show"
+        class="fixed inset-0 bg-[#465870]/50 backdrop-blur-[2px] z-40"
         @click="close"
       ></div>
     </transition>
 
     <!-- Container do Modal -->
     <transition name="modal-scale">
-      <div 
-        v-if="show" 
+      <div
+        v-if="show"
         class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       >
-        <div 
+        <div
           :class="largura"
-          class="bg-white rounded-2xl shadow-2xl w-full overflow-hidden transform transition-all"
+          class="bg-white rounded-2xl border border-[#9EB1C9]/30 shadow-2xl w-full overflow-hidden"
           @click.stop
         >
           <!-- Header -->
-          <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
-            <h2 class="text-xl font-bold text-gray-800">
+          <div class="px-6 py-4 border-b border-[#9EB1C9]/25 flex justify-between items-center bg-[#9EB1C9]/8">
+            <h2 class="text-xl font-bold text-[#465870]">
               <slot name="header">Título do Modal</slot>
             </h2>
-            <button 
-              @click="close" 
-              class="p-2 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            <button
+              type="button"
+              @click="close"
+              aria-label="Fechar modal"
+              class="p-2 rounded-full text-[#5A6F8C] hover:text-[#465870] hover:bg-[#9EB1C9]/20 transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9EB1C9] cursor-pointer"
             >
               <XMarkIcon class="h-6 w-6" />
             </button>
           </div>
 
           <!-- Body -->
-          <div class="px-6 py-6 text-gray-600 leading-relaxed">
+          <div class="px-6 py-6 text-slate-700 leading-relaxed">
             <slot></slot>
           </div>
 
           <!-- Footer -->
-          <div v-if="$slots.footer" class="px-6 py-4 border-t border-gray-100 bg-gray-50/50 flex justify-end space-x-3">
+          <div v-if="$slots.footer" class="px-6 py-4 border-t border-[#9EB1C9]/25 bg-[#9EB1C9]/8 flex justify-end space-x-3">
             <slot name="footer"></slot>
           </div>
         </div>
@@ -82,11 +84,35 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
-.fade-enter-from, .fade-leave-to { opacity: 0; }
+.fade-enter-active {
+  transition: opacity var(--modal-open-dur, 250ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fade-leave-active {
+  transition: opacity var(--modal-close-dur, 150ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
 
-.modal-scale-enter-active { transition: all 0.3s ease-out; }
-.modal-scale-leave-active { transition: all 0.2s ease-in; }
-.modal-scale-enter-from { opacity: 0; transform: scale(0.95) translateY(-10px); }
-.modal-scale-leave-to { opacity: 0; transform: scale(0.95) translateY(10px); }
+.modal-scale-enter-active {
+  transition:
+    opacity var(--modal-open-dur, 250ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--modal-open-dur, 250ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: opacity, transform;
+}
+.modal-scale-leave-active {
+  transition:
+    opacity var(--modal-close-dur, 150ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform var(--modal-close-dur, 150ms) var(--modal-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: opacity, transform;
+}
+.modal-scale-enter-from {
+  opacity: 0;
+  transform: scale(var(--modal-scale, 0.96)) translateY(6px);
+}
+.modal-scale-leave-to {
+  opacity: 0;
+  transform: scale(var(--modal-scale-close, 0.96));
+}
 </style>

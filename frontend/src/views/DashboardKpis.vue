@@ -4,8 +4,8 @@
     <Card>
       <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 class="text-xl font-bold text-slate-800">
-            Indicadores da Fila e Triagem de Exames
+          <h2 class="text-xl font-bold text-[#465870]">
+            Indicadores Operacionais — Fila HC
           </h2>
           <p class="mt-1 text-sm text-slate-600">
             Acompanhamento gerencial da fila ativa, confirmações 24h, higienização Forms × AGHU e demanda TFD.
@@ -72,7 +72,7 @@
         </div>
       </div>
 
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200/80 pt-3 text-xs text-slate-500">
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#9EB1C9]/30 pt-3 text-xs text-slate-500">
         <span>
           Recorte ativo:
           <strong class="font-semibold text-slate-700">{{ labelPeriodoAtivo }}</strong>
@@ -92,26 +92,26 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 t-stagger">
         <!-- KPI 1: Total na Fila Ativa -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Total na Fila Ativa
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ kpis.totalNaFila }}</span>
                 </span>
               </p>
             </div>
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-teal-200 bg-teal-50 text-teal-700 shrink-0">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#7389A6]/35 bg-[#9EB1C9]/20 text-[#465870] shrink-0">
               <QueueListIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex items-center justify-between text-xs text-slate-600 border-t border-stone-100 pt-2.5">
+          <div class="flex items-center justify-between text-xs text-slate-600 border-t border-[#9EB1C9]/20 pt-2.5">
             <span>Aguardando contato inicial</span>
-            <span class="font-semibold text-teal-700 tabular-nums">
+            <span class="font-semibold text-[#5A6F8C] tabular-nums">
               {{ kpis.filaPorExame.length }} tipos de exame
             </span>
           </div>
@@ -119,14 +119,14 @@
 
         <!-- KPI 2: Aguardando Confirmação 24h -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Aguardando Confirmação 24h
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ kpis.aguardando24h }}</span>
                 </span>
@@ -136,12 +136,12 @@
               <ClockIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 border-t border-[#9EB1C9]/20 pt-2.5 text-xs">
             <span class="text-slate-600">Janela de retorno do paciente</span>
             <button
               v-if="kpis.prazo24hVencidos > 0"
               type="button"
-              class="inline-flex items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-semibold text-red-800 tabular-nums hover:bg-red-100 transition-colors cursor-pointer"
+              class="inline-flex items-center rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-semibold text-red-800 tabular-nums hover:bg-red-100 transition-colors duration-[150ms] cursor-pointer"
               @click="abrirFilaVencidos24h"
             >
               {{ kpis.prazo24hVencidos }} prazo(s) vencido(s)
@@ -157,14 +157,14 @@
 
         <!-- KPI 3: Confirmados / Agendados AGHU -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Confirmados / Agendados AGHU
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ kpis.confirmadosAgendados }}</span>
                 </span>
@@ -174,7 +174,7 @@
               <CheckCircleIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 border-t border-[#9EB1C9]/20 pt-2.5 text-xs">
             <span class="text-slate-600 tabular-nums">
               {{ kpis.semResposta24h }} sem resposta 24h
             </span>
@@ -186,27 +186,27 @@
 
         <!-- KPI 4: Tempo Médio de Espera -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Tempo Médio de Espera
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ tempoMedioFormatado }}</span>
                 </span>
-                <span class="ml-1.5 text-base font-semibold text-slate-500">dias</span>
+                <span class="ml-1.5 text-base font-semibold text-[#5A6F8C]">dias</span>
               </p>
             </div>
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700 shrink-0">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#7389A6]/35 bg-[#9EB1C9]/20 text-[#5A6F8C] shrink-0">
               <CalendarDaysIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex items-center justify-between text-xs text-slate-600 border-t border-stone-100 pt-2.5">
+          <div class="flex items-center justify-between text-xs text-slate-600 border-t border-[#9EB1C9]/20 pt-2.5">
             <span>Da solicitação AGHU até hoje</span>
-            <span class="font-semibold text-slate-700 tabular-nums">
+            <span class="font-semibold text-[#465870] tabular-nums">
               {{ totalAtivosNaFila }} itens ativos
             </span>
           </div>
@@ -214,14 +214,14 @@
 
         <!-- KPI 5: Duplicidades e Divergências Barradas -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Duplicidades e Divergências Barradas
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ totalBarradasHigienizacao }}</span>
                 </span>
@@ -231,7 +231,7 @@
               <ShieldExclamationIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs text-slate-600 tabular-nums">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#9EB1C9]/20 pt-2.5 text-xs text-slate-600 tabular-nums">
             <span>{{ kpis.duplicidadesBarradas }} duplicidades</span>
             <span>{{ kpis.divergenciasDetectadas }} divergências Forms × AGHU</span>
           </div>
@@ -239,28 +239,28 @@
 
         <!-- KPI 6: Pacientes com TFD na Fila -->
         <article
-          class="t-kpi-card t-stagger-item rounded-lg border border-stone-200/80 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
+          class="t-kpi-card t-stagger-item rounded-xl border border-[#9EB1C9]/35 bg-white p-5 shadow-paper flex flex-col justify-between gap-3"
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                 Pacientes com TFD na Fila
               </p>
-              <p class="mt-2 text-3xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-3xl font-extrabold text-[#465870] tabular-nums">
                 <span class="t-subtle-number" :class="{ 'is-animating': animandoNumeros }">
                   <span class="t-subtle-new">{{ kpis.totalTfdFila }}</span>
                 </span>
               </p>
             </div>
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-sky-200 bg-sky-50 text-sky-700 shrink-0">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#7389A6]/35 bg-[#9EB1C9]/20 text-[#5A6F8C] shrink-0">
               <TruckIcon class="h-5 w-5" />
             </span>
           </div>
-          <div class="flex items-center justify-between gap-2 border-t border-stone-100 pt-2.5 text-xs">
+          <div class="flex items-center justify-between gap-2 border-t border-[#9EB1C9]/20 pt-2.5 text-xs">
             <span class="text-slate-600 tabular-nums">{{ percentualTfd }}% da fila ativa</span>
             <button
               type="button"
-              class="font-semibold text-teal-700 hover:text-teal-900 transition-colors cursor-pointer"
+              class="font-semibold text-[#5A6F8C] hover:text-[#465870] transition-colors duration-[150ms] cursor-pointer"
               @click="abrirFilaTfd"
             >
               Filtrar TFD na fila →
@@ -273,16 +273,16 @@
     <!-- Painéis Analíticos Visuais (SVG / CSS puro) -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- Volume por Exame (clicável para /fila) -->
-      <Card class="lg:col-span-7 border border-stone-200/80">
+      <Card class="lg:col-span-7">
         <template #header>
-          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-slate-800">Volume na Fila por Exame</h3>
+              <h3 class="text-base font-bold text-[#465870]">Volume na Fila por Exame</h3>
               <p class="text-xs text-slate-500">
                 Clique em um exame para abrir a fila operacional já filtrada.
               </p>
             </div>
-            <span class="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-slate-700 tabular-nums">
+            <span class="rounded-md border border-[#9EB1C9]/45 bg-[#9EB1C9]/15 px-2.5 py-1 text-xs font-semibold text-[#465870] tabular-nums">
               {{ totalAtivosNaFila }} ativo(s)
             </span>
           </div>
@@ -293,26 +293,26 @@
             v-for="item in kpis.filaPorExame"
             :key="item.codigoExame"
             type="button"
-            class="group w-full rounded-lg border border-transparent px-2.5 py-2 text-left transition-colors hover:border-stone-200 hover:bg-stone-50/90 cursor-pointer"
+            class="group w-full rounded-lg border border-transparent px-2.5 py-2 text-left transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] hover:border-[#9EB1C9]/40 hover:bg-[#9EB1C9]/10 cursor-pointer"
             :title="`Abrir Fila de Exames filtrada por ${item.exame}`"
             @click="abrirFilaPorExame(item.codigoExame)"
           >
             <div class="flex items-center justify-between gap-3 text-sm">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-slate-700 shrink-0">
+                <span class="rounded border border-[#7389A6]/35 bg-[#9EB1C9]/18 px-1.5 py-0.5 font-mono text-xs font-semibold text-[#465870] shrink-0">
                   {{ item.codigoExame }}
                 </span>
-                <span class="truncate font-medium text-slate-800 group-hover:text-teal-800 transition-colors">
+                <span class="truncate font-medium text-slate-800 group-hover:text-[#465870] transition-colors duration-[150ms]">
                   {{ item.exame }}
                 </span>
               </div>
-              <span class="font-bold text-slate-800 tabular-nums shrink-0">
+              <span class="font-bold text-[#465870] tabular-nums shrink-0">
                 {{ item.quantidade }}
               </span>
             </div>
-            <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
+            <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-[#9EB1C9]/20">
               <div
-                class="h-full rounded-full bg-teal-600 transition-[width] duration-300 ease-out group-hover:bg-teal-700"
+                class="h-full rounded-full bg-gradient-to-r from-[#5A6F8C] to-[#7389A6] transition-[width] duration-[250ms] ease-[var(--ease-smooth-out)] group-hover:from-[#465870] group-hover:to-[#5A6F8C]"
                 :style="{ width: `${calcularLarguraBarra(item.quantidade, maxVolumeExame)}%` }"
               ></div>
             </div>
@@ -325,16 +325,16 @@
       </Card>
 
       <!-- Distribuição Geográfica & Urgência (Anel SVG + Legenda + TFD) -->
-      <Card class="lg:col-span-5 border border-stone-200/80">
+      <Card class="lg:col-span-5">
         <template #header>
-          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-slate-800">Distribuição Geográfica</h3>
+              <h3 class="text-base font-bold text-[#465870]">Distribuição Geográfica</h3>
               <p class="text-xs text-slate-500">
                 Origem dos pacientes ativos na fila e cobertura TFD.
               </p>
             </div>
-            <MapPinIcon class="h-5 w-5 text-teal-700 shrink-0" />
+            <MapPinIcon class="h-5 w-5 text-[#5A6F8C] shrink-0" />
           </div>
         </template>
 
@@ -347,7 +347,7 @@
                 cy="80"
                 :r="RAIO_ANEL"
                 fill="transparent"
-                stroke="#ebe9e3"
+                stroke="rgba(158, 177, 201, 0.28)"
                 stroke-width="20"
               />
               <circle
@@ -381,7 +381,7 @@
               v-for="reg in kpis.filaPorRegiao"
               :key="reg.regiao"
               type="button"
-              class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-stone-50 cursor-pointer"
+              class="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-sm transition-colors duration-[150ms] hover:bg-[#9EB1C9]/12 cursor-pointer"
               @click="abrirFilaPorRegiao(reg.regiao)"
             >
               <span class="flex items-center gap-2 min-w-0">
@@ -391,7 +391,7 @@
                 ></span>
                 <span class="truncate text-slate-700">{{ reg.label }}</span>
               </span>
-              <span class="ml-2 font-semibold text-slate-800 tabular-nums shrink-0">
+              <span class="ml-2 font-semibold text-[#465870] tabular-nums shrink-0">
                 {{ reg.quantidade }}
                 <span class="text-xs font-normal text-slate-500">({{ reg.percentual }}%)</span>
               </span>
@@ -400,17 +400,17 @@
         </div>
 
         <!-- Destaque TFD -->
-        <div class="mt-5 rounded-lg border border-sky-200 bg-sky-50/70 p-3.5 text-xs text-sky-900">
+        <div class="mt-5 rounded-lg border border-[#7389A6]/35 bg-[#9EB1C9]/15 p-3.5 text-xs text-[#465870]">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold flex items-center gap-1.5">
-              <TruckIcon class="h-4 w-4 text-sky-700 shrink-0" />
+              <TruckIcon class="h-4 w-4 text-[#5A6F8C] shrink-0" />
               Apoio Logístico TFD (Intermunicipal)
             </span>
             <span class="font-bold tabular-nums">
               {{ kpis.totalTfdFila }} paciente(s) · {{ percentualTfd }}%
             </span>
           </div>
-          <p class="mt-1 text-sky-800">
+          <p class="mt-1 text-[#5A6F8C]">
             Pacientes de fora da Capital que dependem de transporte municipal exigem confirmação com antecedência para emissão de guia TFD.
           </p>
         </div>
@@ -419,18 +419,18 @@
 
     <!-- Funil de Qualidade da Higienização Forms × AGHU + Unidades -->
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <Card class="lg:col-span-7 border border-stone-200/80">
+      <Card class="lg:col-span-7">
         <template #header>
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-slate-800">
+              <h3 class="text-base font-bold text-[#465870]">
                 Funil de Qualidade da Higienização (Forms × AGHU)
               </h3>
               <p class="text-xs text-slate-500">
                 Comparativo entre solicitações validadas e ocorrências barradas antes de poluir a fila.
               </p>
             </div>
-            <span class="rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-slate-700 tabular-nums">
+            <span class="rounded-md border border-[#9EB1C9]/45 bg-[#9EB1C9]/15 px-2.5 py-1 text-xs font-semibold text-[#465870] tabular-nums">
               {{ totalAnalisadoFunil }} registros avaliados
             </span>
           </div>
@@ -439,11 +439,11 @@
         <div class="space-y-5">
           <!-- Barra empilhada proporcional -->
           <div>
-            <div class="flex h-4 w-full overflow-hidden rounded-full bg-stone-100">
+            <div class="flex h-4 w-full overflow-hidden rounded-full bg-[#9EB1C9]/20">
               <div
                 v-for="etapa in etapasFunil"
                 :key="etapa.chave"
-                class="h-full transition-[width] duration-300 ease-out"
+                class="h-full transition-[width] duration-[250ms] ease-[var(--ease-smooth-out)]"
                 :class="etapa.corBarra"
                 :style="{ width: `${etapa.percentual}%` }"
                 :title="`${etapa.label}: ${etapa.quantidade} (${etapa.percentual}%)`"
@@ -456,10 +456,10 @@
             <div
               v-for="etapa in etapasFunil"
               :key="etapa.chave"
-              class="rounded-lg border border-stone-200/80 bg-stone-50/50 p-3.5"
+              class="rounded-lg border border-[#9EB1C9]/30 bg-[#9EB1C9]/8 p-3.5"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <span class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#5A6F8C]">
                   <span class="h-2.5 w-2.5 rounded-full shrink-0" :class="etapa.corBarra"></span>
                   {{ etapa.label }}
                 </span>
@@ -470,7 +470,7 @@
                   {{ etapa.percentual }}%
                 </span>
               </div>
-              <p class="mt-2 text-2xl font-extrabold text-slate-800 tabular-nums">
+              <p class="mt-2 text-2xl font-extrabold text-[#465870] tabular-nums">
                 {{ etapa.quantidade }}
               </p>
               <p class="mt-0.5 text-xs text-slate-500">{{ etapa.descricao }}</p>
@@ -480,16 +480,16 @@
       </Card>
 
       <!-- Demanda por Unidade Solicitante -->
-      <Card class="lg:col-span-5 border border-stone-200/80">
+      <Card class="lg:col-span-5">
         <template #header>
-          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-bold text-slate-800">Unidades Solicitantes</h3>
+              <h3 class="text-base font-bold text-[#465870]">Unidades Solicitantes</h3>
               <p class="text-xs text-slate-500">
                 Concentração da fila ativa por ambulatório ou serviço de origem.
               </p>
             </div>
-            <BuildingOffice2Icon class="h-5 w-5 text-teal-700 shrink-0" />
+            <BuildingOffice2Icon class="h-5 w-5 text-[#5A6F8C] shrink-0" />
           </div>
         </template>
 
@@ -501,11 +501,11 @@
           >
             <div class="flex items-center justify-between gap-2 text-sm">
               <span class="truncate font-medium text-slate-700">{{ u.unidade }}</span>
-              <span class="font-bold text-slate-800 tabular-nums shrink-0">{{ u.quantidade }}</span>
+              <span class="font-bold text-[#465870] tabular-nums shrink-0">{{ u.quantidade }}</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-stone-100">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-[#9EB1C9]/20">
               <div
-                class="h-full rounded-full bg-sky-600 transition-[width] duration-300 ease-out"
+                class="h-full rounded-full bg-gradient-to-r from-[#5A6F8C] to-[#7389A6] transition-[width] duration-[250ms] ease-[var(--ease-smooth-out)]"
                 :style="{ width: `${calcularLarguraBarra(u.quantidade, maxVolumeUnidade)}%` }"
               ></div>
             </div>
@@ -545,10 +545,10 @@ const RAIO_ANEL = 56;
 const CIRCUNFERENCIA_ANEL = 2 * Math.PI * RAIO_ANEL;
 
 const CORES_REGIAO: Record<RegiaoGeografica, string> = {
-  CAPITAL: '#0f766e',
-  RMR: '#0284c7',
+  CAPITAL: '#465870',
+  RMR: '#7389A6',
   INTERIOR: '#d97706',
-  NAO_INFORMADO: '#78716c',
+  NAO_INFORMADO: '#9EB1C9',
 };
 
 const opcoesPeriodo: Array<{ valor: PeriodoDashboard; label: string }> = [
