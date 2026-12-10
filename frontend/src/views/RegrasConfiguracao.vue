@@ -4,8 +4,8 @@
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <div class="flex items-center gap-2.5">
-          <AdjustmentsHorizontalIcon class="h-7 w-7 text-teal-700 shrink-0" />
-          <h1 class="text-2xl font-bold text-slate-800 tracking-tight">
+          <AdjustmentsHorizontalIcon class="h-7 w-7 text-[#5A6F8C] shrink-0" />
+          <h1 class="text-2xl font-bold text-[#465870] tracking-tight">
             Parâmetros Clínicos e Regras de Triagem
           </h1>
         </div>
@@ -17,11 +17,11 @@
       <div class="flex flex-wrap items-center gap-2.5">
         <button
           type="button"
-          class="inline-flex items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-[#9EB1C9]/50 bg-white px-3.5 py-2 text-xs font-semibold text-[#465870] hover:bg-[#9EB1C9]/15 transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] cursor-pointer"
           :disabled="regrasStore.carregando"
           @click="recarregarDoServidor"
         >
-          <ArrowPathIcon class="h-4 w-4 text-slate-500" />
+          <ArrowPathIcon class="h-4 w-4 text-[#5A6F8C]" />
           Recarregar do Servidor
         </button>
 
@@ -67,7 +67,7 @@
           >
             <span>{{ aba.label }}</span>
             <span
-              class="rounded-full bg-stone-200/80 px-1.5 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums"
+              class="rounded-full bg-[#9EB1C9]/25 px-1.5 py-0.5 text-[11px] font-bold text-[#465870] tabular-nums"
             >
               {{ contagemAba[aba.id] }}
             </span>
@@ -117,9 +117,9 @@
     <!-- ABA 1: PESOS DE PRIORIDADE -->
     <Card v-if="abaAtiva === 'prioridades'">
       <div class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-200 pb-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#9EB1C9]/30 pb-3">
           <div>
-            <h2 class="text-base font-bold text-slate-800">
+            <h2 class="text-base font-bold text-[#465870]">
               1. Pesos de Prioridade Clínica
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">
@@ -127,13 +127,13 @@
             </p>
           </div>
           <span class="text-xs font-semibold text-slate-500 tabular-nums">
-            Maior peso ativo: <strong class="text-teal-800">{{ maiorPesoPrioridade }} pts</strong>
+            Maior peso ativo: <strong class="text-[#465870]">{{ maiorPesoPrioridade }} pts</strong>
           </span>
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm text-slate-700">
-            <thead class="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase text-slate-500">
+            <thead class="border-b border-[#9EB1C9]/30 bg-[#9EB1C9]/14 text-xs font-semibold uppercase text-[#465870]">
               <tr>
                 <th class="py-3 px-3">Código</th>
                 <th class="py-3 px-3">Critério & Descrição</th>
@@ -144,13 +144,13 @@
                 <th class="py-3 px-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-[#9EB1C9]/20">
               <tr
                 v-for="regra in regrasStore.prioridadesAtivas"
                 :key="regra.id"
                 :class="[
-                  'transition-colors duration-150',
-                  regra.ativo ? 'hover:bg-stone-50/80' : 'bg-stone-50/50 text-slate-400',
+                  'transition-colors duration-[150ms] ease-[var(--ease-smooth-out)]',
+                  regra.ativo ? 'hover:bg-[#9EB1C9]/10' : 'bg-[#9EB1C9]/6 text-slate-400',
                 ]"
               >
                 <td class="py-3 px-3 align-top">
@@ -178,7 +178,7 @@
                 </td>
 
                 <td class="py-3 px-3 align-top">
-                  <span class="font-mono text-xs rounded border border-stone-200 bg-stone-50 px-2 py-0.5 text-slate-700 inline-block">
+                  <span class="font-mono text-xs rounded border border-[#9EB1C9]/40 bg-[#9EB1C9]/10 px-2 py-0.5 text-[#465870] inline-block">
                     {{ regra.valorMatch }}
                   </span>
                 </td>
@@ -189,7 +189,7 @@
                       <span
                         :class="[
                           'font-bold tabular-nums',
-                          regra.ativo ? 'text-slate-800' : 'text-slate-400',
+                          regra.ativo ? 'text-[#465870]' : 'text-slate-400',
                         ]"
                       >
                         +{{ regra.peso }} pts
@@ -198,11 +198,11 @@
                         {{ percentualPeso(regra.peso) }}%
                       </span>
                     </div>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
+                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#9EB1C9]/20">
                       <div
                         :class="[
-                          'h-full rounded-full transition-[width] duration-300 ease-out',
-                          regra.ativo ? 'bg-teal-600' : 'bg-stone-400',
+                          'h-full rounded-full transition-[width] duration-[250ms] ease-[var(--ease-smooth-out)]',
+                          regra.ativo ? 'bg-gradient-to-r from-[#5A6F8C] to-[#7389A6]' : 'bg-[#9EB1C9]/50',
                         ]"
                         :style="{ width: `${percentualPeso(regra.peso)}%` }"
                       ></div>
@@ -218,14 +218,14 @@
                     :aria-label="`Alternar status da regra ${regra.nome}`"
                     :disabled="regrasStore.carregando"
                     :class="[
-                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-600/30',
-                      regra.ativo ? 'bg-emerald-600' : 'bg-stone-300',
+                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9EB1C9]',
+                      regra.ativo ? 'bg-emerald-600' : 'bg-[#9EB1C9]/55',
                     ]"
                     @click="alternarPrioridade(regra)"
                   >
                     <span
                       :class="[
-                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-150',
+                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-[150ms] ease-[var(--ease-smooth-out)]',
                         regra.ativo ? 'translate-x-[18px]' : 'translate-x-1',
                       ]"
                     ></span>
@@ -235,7 +235,7 @@
                 <td class="py-3 px-3 align-top text-right whitespace-nowrap space-x-1.5">
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[#9EB1C9]/50 bg-white px-2.5 py-1 text-xs font-semibold text-[#465870] hover:bg-[#9EB1C9]/15 transition-colors duration-[150ms] cursor-pointer"
                     @click="abrirModalPrioridade(regra)"
                   >
                     <PencilSquareIcon class="h-3.5 w-3.5" />
@@ -260,8 +260,8 @@
     <!-- ABA 2: REGRAS POR EXAME -->
     <Card v-else-if="abaAtiva === 'exames'">
       <div class="space-y-4">
-        <div class="border-b border-stone-200 pb-3">
-          <h2 class="text-base font-bold text-slate-800">
+        <div class="border-b border-[#9EB1C9]/30 pb-3">
+          <h2 class="text-base font-bold text-[#465870]">
             2. Regras Operacionais e Clínicas por Exame
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
@@ -271,7 +271,7 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm text-slate-700">
-            <thead class="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase text-slate-500">
+            <thead class="border-b border-[#9EB1C9]/30 bg-[#9EB1C9]/14 text-xs font-semibold uppercase text-[#465870]">
               <tr>
                 <th class="py-3 px-3">Sigla AGHU</th>
                 <th class="py-3 px-3">Exame & Unidade Executora</th>
@@ -281,18 +281,18 @@
                 <th class="py-3 px-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-[#9EB1C9]/20">
               <tr
                 v-for="exame in regrasStore.examesAtivos"
                 :key="exame.id"
                 :class="[
-                  'transition-colors duration-150',
-                  exame.ativo ? 'hover:bg-stone-50/80' : 'bg-stone-50/50 text-slate-400',
+                  'transition-colors duration-[150ms] ease-[var(--ease-smooth-out)]',
+                  exame.ativo ? 'hover:bg-[#9EB1C9]/10' : 'bg-[#9EB1C9]/6 text-slate-400',
                 ]"
               >
                 <td class="py-3 px-3 align-top">
                   <span
-                    class="font-mono text-xs font-bold rounded border border-teal-200 bg-teal-50 px-2 py-0.5 text-teal-800"
+                    class="font-mono text-xs font-bold rounded border border-[#7389A6]/40 bg-[#9EB1C9]/18 px-2 py-0.5 text-[#465870]"
                   >
                     {{ exame.codigoExame }}
                   </span>
@@ -371,14 +371,14 @@
                     :aria-label="`Alternar status do exame ${exame.codigoExame}`"
                     :disabled="regrasStore.carregando"
                     :class="[
-                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-600/30',
-                      exame.ativo ? 'bg-emerald-600' : 'bg-stone-300',
+                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9EB1C9]',
+                      exame.ativo ? 'bg-emerald-600' : 'bg-[#9EB1C9]/55',
                     ]"
                     @click="alternarExame(exame)"
                   >
                     <span
                       :class="[
-                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-150',
+                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-[150ms] ease-[var(--ease-smooth-out)]',
                         exame.ativo ? 'translate-x-[18px]' : 'translate-x-1',
                       ]"
                     ></span>
@@ -388,7 +388,7 @@
                 <td class="py-3 px-3 align-top text-right whitespace-nowrap space-x-1.5">
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[#9EB1C9]/50 bg-white px-2.5 py-1 text-xs font-semibold text-[#465870] hover:bg-[#9EB1C9]/15 transition-colors duration-[150ms] cursor-pointer"
                     @click="abrirModalExame(exame)"
                   >
                     <PencilSquareIcon class="h-3.5 w-3.5" />
@@ -413,8 +413,8 @@
     <!-- ABA 3: MATRIZ DE INCOMPATIBILIDADES -->
     <Card v-else>
       <div class="space-y-4">
-        <div class="border-b border-stone-200 pb-3">
-          <h2 class="text-base font-bold text-slate-800">
+        <div class="border-b border-[#9EB1C9]/30 pb-3">
+          <h2 class="text-base font-bold text-[#465870]">
             3. Matriz de Incompatibilidades entre Exames
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
@@ -424,7 +424,7 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm text-slate-700">
-            <thead class="border-b border-stone-200 bg-stone-50 text-xs font-semibold uppercase text-slate-500">
+            <thead class="border-b border-[#9EB1C9]/30 bg-[#9EB1C9]/14 text-xs font-semibold uppercase text-[#465870]">
               <tr>
                 <th class="py-3 px-3">Par Incompatível</th>
                 <th class="py-3 px-3">Tipo de Conflito</th>
@@ -434,22 +434,22 @@
                 <th class="py-3 px-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-stone-100">
+            <tbody class="divide-y divide-[#9EB1C9]/20">
               <tr
                 v-for="inc in regrasStore.incompatibilidadesAtivas"
                 :key="inc.id"
                 :class="[
-                  'transition-colors duration-150',
-                  inc.ativo ? 'hover:bg-stone-50/80' : 'bg-stone-50/50 text-slate-400',
+                  'transition-colors duration-[150ms] ease-[var(--ease-smooth-out)]',
+                  inc.ativo ? 'hover:bg-[#9EB1C9]/10' : 'bg-[#9EB1C9]/6 text-slate-400',
                 ]"
               >
                 <td class="py-3 px-3 align-top whitespace-nowrap">
                   <div class="flex items-center gap-1.5">
-                    <span class="font-mono text-xs font-bold rounded border border-stone-300 bg-white px-2 py-0.5 text-slate-800">
+                    <span class="font-mono text-xs font-bold rounded border border-[#7389A6]/40 bg-[#9EB1C9]/14 px-2 py-0.5 text-[#465870]">
                       {{ inc.codigoExameOrigem }}
                     </span>
                     <span class="text-xs font-bold text-red-600">×</span>
-                    <span class="font-mono text-xs font-bold rounded border border-stone-300 bg-white px-2 py-0.5 text-slate-800">
+                    <span class="font-mono text-xs font-bold rounded border border-[#7389A6]/40 bg-[#9EB1C9]/14 px-2 py-0.5 text-[#465870]">
                       {{ inc.codigoExameConflitante }}
                     </span>
                   </div>
@@ -485,14 +485,14 @@
                     :aria-label="`Alternar incompatibilidade ${inc.codigoExameOrigem} x ${inc.codigoExameConflitante}`"
                     :disabled="regrasStore.carregando"
                     :class="[
-                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-teal-600/30',
-                      inc.ativo ? 'bg-emerald-600' : 'bg-stone-300',
+                      'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-[150ms] ease-[var(--ease-smooth-out)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9EB1C9]',
+                      inc.ativo ? 'bg-emerald-600' : 'bg-[#9EB1C9]/55',
                     ]"
                     @click="alternarIncompatibilidade(inc)"
                   >
                     <span
                       :class="[
-                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-150',
+                        'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform duration-[150ms] ease-[var(--ease-smooth-out)]',
                         inc.ativo ? 'translate-x-[18px]' : 'translate-x-1',
                       ]"
                     ></span>
@@ -502,7 +502,7 @@
                 <td class="py-3 px-3 align-top text-right whitespace-nowrap space-x-1.5">
                   <button
                     type="button"
-                    class="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-stone-100 transition-colors cursor-pointer"
+                    class="inline-flex items-center gap-1 rounded-md border border-[#9EB1C9]/50 bg-white px-2.5 py-1 text-xs font-semibold text-[#465870] hover:bg-[#9EB1C9]/15 transition-colors duration-[150ms] cursor-pointer"
                     @click="abrirModalIncompatibilidade(inc)"
                   >
                     <PencilSquareIcon class="h-3.5 w-3.5" />
@@ -537,7 +537,7 @@
       </template>
 
       <form
-        :class="['t-modal space-y-4', modalPrioridadeAberto ? 'is-open' : 'is-closing', erroModalShake ? 't-shake' : '']"
+        :class="['space-y-4', erroModalShake ? 't-shake' : '']"
         @submit.prevent="salvarFormularioPrioridade"
       >
         <div
@@ -623,11 +623,11 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-          <input v-model="formPrioridade.ativo" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-teal-700" />
+          <input v-model="formPrioridade.ativo" type="checkbox" class="h-4 w-4 rounded border-[#9EB1C9] accent-[#5A6F8C]" />
           Regra ativa no motor de priorização
         </label>
 
-        <div class="flex justify-end gap-2.5 border-t border-stone-200 pt-4">
+        <div class="flex justify-end gap-2.5 border-t border-[#9EB1C9]/25 pt-4">
           <Button variant="default" type="button" @click="fecharModalPrioridade">Cancelar</Button>
           <Button variant="primary" type="submit" :loading="regrasStore.carregando">
             {{ formPrioridade.id ? 'Salvar Alterações' : 'Criar Critério' }}
@@ -643,7 +643,7 @@
       </template>
 
       <form
-        :class="['t-modal space-y-4', modalExameAberto ? 'is-open' : 'is-closing', erroModalShake ? 't-shake' : '']"
+        :class="['space-y-4', erroModalShake ? 't-shake' : '']"
         @submit.prevent="salvarFormularioExame"
       >
         <div
@@ -727,9 +727,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-lg border border-stone-200 bg-stone-50 p-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-lg border border-[#9EB1C9]/30 bg-[#9EB1C9]/8 p-3">
           <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-            <input v-model="formExame.exigeJejum" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-teal-700" />
+            <input v-model="formExame.exigeJejum" type="checkbox" class="h-4 w-4 rounded border-[#9EB1C9] accent-[#5A6F8C]" />
             Exige jejum clínico
           </label>
 
@@ -737,7 +737,7 @@
             <input
               v-model="formExame.priorizarManhaDiabetico"
               type="checkbox"
-              class="h-4 w-4 rounded border-stone-300 text-teal-700"
+              class="h-4 w-4 rounded border-[#9EB1C9] accent-[#5A6F8C]"
             />
             Priorizar manhã p/ diabéticos
           </label>
@@ -755,11 +755,11 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-          <input v-model="formExame.ativo" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-teal-700" />
+          <input v-model="formExame.ativo" type="checkbox" class="h-4 w-4 rounded border-[#9EB1C9] accent-[#5A6F8C]" />
           Regra ativa na detecção de alertas
         </label>
 
-        <div class="flex justify-end gap-2.5 border-t border-stone-200 pt-4">
+        <div class="flex justify-end gap-2.5 border-t border-[#9EB1C9]/25 pt-4">
           <Button variant="default" type="button" @click="fecharModalExame">Cancelar</Button>
           <Button variant="primary" type="submit" :loading="regrasStore.carregando">
             {{ formExame.id ? 'Salvar Alterações' : 'Criar Regra' }}
@@ -775,7 +775,7 @@
       </template>
 
       <form
-        :class="['t-modal space-y-4', modalIncompAberto ? 'is-open' : 'is-closing', erroModalShake ? 't-shake' : '']"
+        :class="['space-y-4', erroModalShake ? 't-shake' : '']"
         @submit.prevent="salvarFormularioIncompatibilidade"
       >
         <div
@@ -859,11 +859,11 @@
         </div>
 
         <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-          <input v-model="formIncomp.ativo" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-teal-700" />
+          <input v-model="formIncomp.ativo" type="checkbox" class="h-4 w-4 rounded border-[#9EB1C9] accent-[#5A6F8C]" />
           Par ativo na matriz de alertas
         </label>
 
-        <div class="flex justify-end gap-2.5 border-t border-stone-200 pt-4">
+        <div class="flex justify-end gap-2.5 border-t border-[#9EB1C9]/25 pt-4">
           <Button variant="default" type="button" @click="fecharModalIncompatibilidade">Cancelar</Button>
           <Button variant="primary" type="submit" :loading="regrasStore.carregando">
             {{ formIncomp.id ? 'Salvar Alterações' : 'Cadastrar Par' }}
@@ -876,16 +876,16 @@
     <Modal :show="modalConfirmarRemocaoAberto" @close="fecharModalRemocao">
       <template #header>Confirmar Exclusão Lógica (Soft Delete)</template>
 
-      <div :class="['t-modal space-y-4', modalConfirmarRemocaoAberto ? 'is-open' : 'is-closing']">
+      <div class="space-y-4">
         <p class="text-sm text-slate-700 leading-relaxed">
           Deseja remover a regra
           <strong class="text-slate-900">{{ alvoRemocao?.rotulo }}</strong>?
         </p>
-        <p class="rounded-lg border border-stone-200 bg-stone-50 p-3 text-xs text-slate-600">
+        <p class="rounded-lg border border-[#9EB1C9]/30 bg-[#9EB1C9]/8 p-3 text-xs text-slate-600">
           O registro será desativado logicamente (<span class="font-mono">deletedAt</span>) para preservação de auditoria e deixará imediatamente de influenciar o cálculo da Fila Priorizada.
         </p>
 
-        <div class="flex justify-end gap-2.5 border-t border-stone-200 pt-4">
+        <div class="flex justify-end gap-2.5 border-t border-[#9EB1C9]/25 pt-4">
           <Button variant="default" type="button" @click="fecharModalRemocao">Cancelar</Button>
           <Button variant="danger" type="button" :loading="regrasStore.carregando" @click="confirmarRemocao">
             Confirmar Remoção
@@ -1455,7 +1455,7 @@ function rotuloTipoCriterio(tipo: TipoCriterioPrioridade): string {
 function classeTipoCriterio(tipo: TipoCriterioPrioridade): string {
   switch (tipo) {
     case 'CLINICA':
-      return 'bg-teal-50 text-teal-800 border border-teal-200';
+      return 'bg-[#9EB1C9]/22 text-[#465870] border border-[#7389A6]/40';
     case 'GRUPO_CLINICO':
       return 'bg-emerald-50 text-emerald-800 border border-emerald-200';
     case 'VULNERAVEL':
@@ -1463,7 +1463,7 @@ function classeTipoCriterio(tipo: TipoCriterioPrioridade): string {
     case 'AFINIDADE_EXAME':
       return 'bg-sky-50 text-sky-800 border border-sky-200';
     case 'RETORNO_PROXIMO':
-      return 'bg-stone-100 text-stone-700 border border-stone-200';
+      return 'bg-slate-100 text-slate-700 border border-slate-200';
   }
 }
 

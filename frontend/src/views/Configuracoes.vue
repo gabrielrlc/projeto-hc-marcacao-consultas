@@ -10,14 +10,14 @@
       </template>
 
       <div v-if="authStore.isAdmin" class="space-y-6">
-        <p class="text-gray-600 leading-relaxed">
-          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) da Triagem de Exames.
+        <p class="text-slate-600 leading-relaxed">
+          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) do Fila HC.
         </p>
 
         <!-- 1. Perfil do Usuário Logado -->
-        <div v-if="authStore.user" class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm space-y-3">
-          <div class="flex items-center space-x-2 text-paper-text font-bold text-lg border-b pb-2">
-            <UserCircleIcon class="h-6 w-6 text-gray-500" />
+        <div v-if="authStore.user" class="p-5 bg-white border border-[#9EB1C9]/35 rounded-xl shadow-xs space-y-3">
+          <div class="flex items-center space-x-2 text-paper-text font-bold text-lg border-b border-[#9EB1C9]/25 pb-2">
+            <UserCircleIcon class="h-6 w-6 text-[#5A6F8C]" />
             <span>Seu Perfil Corporativo (Active Directory)</span>
           </div>
 
@@ -42,14 +42,14 @@
         </div>
 
         <!-- 2. Painel de Gestão de Usuários e Perfis (RBAC Local) -->
-        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between border-b pb-3 gap-3">
+        <div class="p-5 bg-white border border-[#9EB1C9]/35 rounded-xl shadow-xs space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-[#9EB1C9]/25 pb-3 gap-3">
             <div>
               <h2 class="text-lg font-bold text-paper-text flex items-center gap-2">
-                <UserGroupIcon class="h-6 w-6 text-gray-600" />
+                <UserGroupIcon class="h-6 w-6 text-[#5A6F8C]" />
                 Usuários do Sistema (RBAC Local)
               </h2>
-              <p class="text-xs text-gray-500 mt-0.5">
+              <p class="text-xs text-slate-500 mt-0.5">
                 Inclua o login do Active Directory (AD) de um colaborador para autorizar o acesso a este sistema.
               </p>
             </div>
@@ -62,9 +62,9 @@
           </div>
 
           <!-- Tabela de Usuários Cadastrados -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm text-gray-600">
-              <thead class="bg-gray-50 text-xs uppercase font-semibold text-gray-500 border-b">
+          <div class="overflow-x-auto rounded-lg border border-[#9EB1C9]/30">
+            <table class="w-full text-left text-sm text-slate-600">
+              <thead class="bg-[#9EB1C9]/14 text-xs uppercase font-semibold text-[#465870] border-b border-[#9EB1C9]/30">
                 <tr>
                   <th class="py-3 px-4">Login de Rede</th>
                   <th class="py-3 px-4">Nome do Colaborador</th>
@@ -73,8 +73,8 @@
                   <th class="py-3 px-4 text-right">Ações</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-gray-100">
-                <tr v-for="user in usersList" :key="user.id" class="hover:bg-gray-50/80 transition-colors">
+              <tbody class="divide-y divide-[#9EB1C9]/20">
+                <tr v-for="user in usersList" :key="user.id" class="hover:bg-[#9EB1C9]/10 transition-colors duration-[150ms] ease-[var(--ease-smooth-out)]">
                   <td class="py-3 px-4 font-bold text-gray-800 flex items-center gap-2">
                     <UserIcon class="h-4 w-4 text-gray-400" />
                     {{ user.username }}
@@ -120,9 +120,9 @@
         </div>
 
         <!-- 3. Guias e Exemplos de Perfis (Informativo) -->
-        <div class="p-5 bg-gray-50 border border-gray-200 rounded-xl space-y-3">
-          <div class="flex items-center space-x-2 text-paper-text font-bold text-md border-b pb-2">
-            <ShieldCheckIcon class="h-5 w-5 text-gray-600" />
+        <div class="p-5 bg-[#9EB1C9]/10 border border-[#9EB1C9]/35 rounded-xl space-y-3">
+          <div class="flex items-center space-x-2 text-paper-text font-bold text-md border-b border-[#9EB1C9]/25 pb-2">
+            <ShieldCheckIcon class="h-5 w-5 text-[#5A6F8C]" />
             <span>Exemplos de Perfis Disponíveis para Atribuição</span>
           </div>
 
@@ -130,7 +130,7 @@
             <div 
               v-for="roleItem in availableRoles" 
               :key="roleItem.nome"
-              class="p-3 bg-white border border-gray-200 rounded-lg space-y-1"
+              class="p-3 bg-white border border-[#9EB1C9]/35 rounded-lg space-y-1"
             >
               <span :class="roleItem.badgeClass" class="px-2 py-0.5 text-xs font-bold rounded">
                 {{ roleItem.nome }}
@@ -297,12 +297,12 @@ interface ADUserData {
 }
 
 const availableRoles = [
-  { nome: 'ADMINISTRADOR', descricao: 'Gestão total do sistema, configurações e concessão de perfis.', badgeClass: 'bg-purple-100 text-purple-800' },
-  { nome: 'MEDICO', descricao: 'Acesso a evolução clínica, prescrições e altas hospitalares.', badgeClass: 'bg-blue-100 text-blue-800' },
+  { nome: 'ADMINISTRADOR', descricao: 'Gestão total do sistema, configurações e concessão de perfis.', badgeClass: 'bg-[#465870] text-white' },
+  { nome: 'MEDICO', descricao: 'Acesso a evolução clínica, prescrições e altas hospitalares.', badgeClass: 'bg-[#9EB1C9]/25 text-[#465870] border border-[#7389A6]/35' },
   { nome: 'ENFERMAGEM', descricao: 'Acesso ao censo diário de leitos, checagem e sinais vitais.', badgeClass: 'bg-emerald-100 text-emerald-800' },
   { nome: 'FARMACEUTICO', descricao: 'Acesso à dispensação de medicamentos e controle de estoque.', badgeClass: 'bg-amber-100 text-amber-800' },
-  { nome: 'GESTOR_UNIDADE', descricao: 'Acesso a relatórios estratégicos, indicadores e dashboards do setor.', badgeClass: 'bg-indigo-100 text-indigo-800' },
-  { nome: 'CONSULTA', descricao: 'Acesso estritamente somente-leitura (Read-Only) para consulta.', badgeClass: 'bg-gray-100 text-gray-800' }
+  { nome: 'GESTOR_UNIDADE', descricao: 'Acesso a relatórios estratégicos, indicadores e dashboards do setor.', badgeClass: 'bg-[#9EB1C9]/30 text-[#465870] border border-[#7389A6]/40' },
+  { nome: 'CONSULTA', descricao: 'Acesso estritamente somente-leitura (Read-Only) para consulta.', badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200' }
 ];
 
 // Lista Inicial Simulada de Usuários RBAC Autorizados no Banco Local (data/app.db)

@@ -7,8 +7,8 @@ import { ref } from 'vue';
 import api from '../services/api';
 
 export const APP_VERSION = ref('1.0.0');
-export const APP_NAME = ref('Central de Marcação de Exames');
-export const SYSTEM_TITLE = ref('Triagem de Exames');
+export const APP_NAME = ref('Fila HC');
+export const SYSTEM_TITLE = ref('Fila HC');
 export const HOSPITAL_NAME = ref('Hospital das Clínicas da UFPE (HC-UFPE / EBSERH)');
 export const DEPARTMENT_NAME = ref('Setor de Tecnologia da Informação e Saúde Digital — SETISD');
 
