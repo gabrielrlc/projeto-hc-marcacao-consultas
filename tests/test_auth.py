@@ -43,3 +43,32 @@ def test_read_users_me_with_token(client):
     assert me_response.status_code == 200
     user_data = me_response.json()
     assert user_data["username"] == "admin"
+
+
+def test_login_mock_todos_os_perfis(client):
+    """
+    Testa o login com uma conta mock para cada perfil RBAC.
+    """
+    from src.auth.rbac import resolver_perfis
+
+    contas_esperadas = [
+        ("admin", "admin", "ADMINISTRADOR"),
+        ("gestor", "gestor", "GESTOR_CENTRAL"),
+        ("marcador", "marcador", "MARCADOR"),
+        ("consulta", "consulta", "CONSULTA"),
+    ]
+    for username, password, perfil_esperado in contas_esperadas:
+        login_response = client.post(
+            "/api/login",
+            data={"username": username, "password": password},
+        )
+        assert login_response.status_code == 200
+        token = login_response.json()["access_token"]
+        me_response = client.get(
+            "/api/users/me",
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert me_response.status_code == 200
+        user_data = me_response.json()
+        assert user_data["username"] == username
+        assert perfil_esperado in resolver_perfis(user_data["groups"])

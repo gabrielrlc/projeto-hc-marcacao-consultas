@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, delete
 
+from ..config import settings
 from ..resources.database import get_app_db_session
 from ..models.refresh_token import RefreshToken
 
@@ -40,24 +41,54 @@ class AuthProviderInterface(ABC):
 
 class MockAuthProvider(AuthProviderInterface):
     """Provedor de autenticação mock para desenvolvimento offline."""
+
+    _MOCK_ACCOUNTS: dict[str, dict[str, str]] = {
+        "admin": {
+            "password": "admin",
+            "display_name": "Mock Admin",
+            "email": "admin@mock.com",
+            "group_attr": "RBAC_GRUPOS_ADMINISTRADOR",
+            "default_group": "GLO-SEC-HCPE-SETISD",
+        },
+        "gestor": {
+            "password": "gestor",
+            "display_name": "Mock Gestor Central",
+            "email": "gestor@mock.com",
+            "group_attr": "RBAC_GRUPOS_GESTOR_CENTRAL",
+            "default_group": "HCPE-MARCACAO-GESTOR-CENTRAL",
+        },
+        "marcador": {
+            "password": "marcador",
+            "display_name": "Mock Marcador",
+            "email": "marcador@mock.com",
+            "group_attr": "RBAC_GRUPOS_MARCADOR",
+            "default_group": "HCPE-MARCACAO-MARCADOR",
+        },
+        "consulta": {
+            "password": "consulta",
+            "display_name": "Mock Consulta",
+            "email": "consulta@mock.com",
+            "group_attr": "RBAC_GRUPOS_CONSULTA",
+            "default_group": "HCPE-MARCACAO-CONSULTA",
+        },
+    }
+
     def authenticate_user(self, username, password) -> dict:
-        print("--- Using Mock Authentication ---")
-        if username == "admin" and password == "admin":
-            print(f"Authentication successful for mock user: {username}")
-            # O nome do grupo que o frontend usa para identificar administradores
-            admin_group = "GLO-SEC-HCPE-SETISD"
+        clean_username = str(username or "").strip().lower()
+        account = self._MOCK_ACCOUNTS.get(clean_username)
+        if account and password == account["password"]:
+            grupos_cfg = getattr(settings, account["group_attr"], [])
+            perfil_group = grupos_cfg[0] if grupos_cfg else account["default_group"]
             return {
-                "username": "admin",
-                "displayName": ["Mock Admin"],
-                "groups": [admin_group, "Users"],
-                "email": "admin@mock.com"
+                "username": clean_username,
+                "displayName": [account["display_name"]],
+                "groups": [perfil_group, "Users"],
+                "email": account["email"],
             }
-        else:
-            print(f"Authentication failed for mock user: {username}")
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED, 
-                detail="Invalid mock credentials"
-            )
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid mock credentials",
+        )
 
     def search_user(self, username: str) -> dict:
         """Busca simulada de usuário no AD para desenvolvimento/teste."""
@@ -69,6 +100,27 @@ class MockAuthProvider(AuthProviderInterface):
                 "displayName": "Administrador do Sistema",
                 "email": "admin@ebserh.gov.br",
                 "department": "SETISD / HC-UFPE"
+            },
+            "gestor": {
+                "exists": True,
+                "username": "gestor",
+                "displayName": "Gestor Central (Mock)",
+                "email": "gestor@ebserh.gov.br",
+                "department": "Central de Marcação / HC-UFPE"
+            },
+            "marcador": {
+                "exists": True,
+                "username": "marcador",
+                "displayName": "Marcador (Mock)",
+                "email": "marcador@ebserh.gov.br",
+                "department": "Central de Marcação / HC-UFPE"
+            },
+            "consulta": {
+                "exists": True,
+                "username": "consulta",
+                "displayName": "Consulta (Mock)",
+                "email": "consulta@ebserh.gov.br",
+                "department": "Ambulatório / HC-UFPE"
             },
             "joao.silva": {
                 "exists": True,
